@@ -81,6 +81,11 @@ function onBeforeRequest(details) {
     return; // not from a tab (e.g. a service worker or the browser itself)
   }
 
+  // Firefox sometimes redirects a request internally to the same URL; that is not a new request.
+  if (inFlight.get(details.requestId)?.url === details.url) {
+    return;
+  }
+
   const host = hostOf(details.url);
   if (!host) {
     return;
