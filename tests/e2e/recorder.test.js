@@ -18,6 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const EXT_ID = "tracker-lens@example.org";
 const EXT_UUID = "11111111-2222-3333-4444-555555555555";
 const HOSTS = ["shop.test", "other.test", "tracker.test", "www.facebook.com"];
+const FBP = "fb.1.1700000000000.987654321987654321";
 const GIF = Buffer.from("R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBAAA=", "base64");
 
 let server, port, driver, artifactsDir;
@@ -26,13 +27,14 @@ const STORE_PAGE = () => `<!doctype html><title>loading</title>
 <img src="/logo.gif">
 <img id="setter" src="http://tracker.test:${port}/set-cookie">
 <script>
+  document.cookie = "_fbp=${FBP}; path=/"; // the site's own cookie, shared with two trackers below
   document.getElementById("setter").onload = () => {
     const pixel = (url) => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = url; });
     navigator.sendBeacon("http://tracker.test:${port}/beacon",
       JSON.stringify({ event: "add_to_cart", item: "Pink Tee" }));
     Promise.all([
-      pixel("http://www.facebook.com:${port}/tr?id=123&ev=AddToCart&cd[content_name]=Pink%20Tee"),
-      pixel("http://tracker.test:${port}/pixel"),
+      pixel("http://www.facebook.com:${port}/tr?id=123&ev=AddToCart&cd[content_name]=Pink%20Tee&fbp=${FBP}"),
+      pixel("http://tracker.test:${port}/pixel?fbp=${FBP}"),
     ]).then(() => { document.title = "done"; });
   };
 </script>`;
@@ -111,6 +113,8 @@ before(async () => {
     .setPreference("network.dns.localDomains", HOSTS.join(","))
     .setPreference("network.trr.mode", 5) // no DNS-over-HTTPS, so localDomains applies
     .setPreference("network.stricttransportsecurity.preloadlist", false) // allow http://www.facebook.com
+    .setPreference("app.update.disabledForTesting", true) // no update checks (they can prompt for admin access)
+    .setPreference("app.update.auto", false)
     .setPreference("dom.security.https_first", false)
     .setPreference("dom.security.https_first_schemeless", false)
     .setPreference("extensions.webextensions.uuids", JSON.stringify({ [EXT_ID]: EXT_UUID }));
@@ -147,7 +151,7 @@ test("records third-party requests with params, body and cookies", async () => {
 
   const meta = records.find(r => r.company === "Meta");
   assert.ok(meta, "Meta request recorded");
-  assert.deepEqual(meta.params, [["id", "123"], ["ev", "AddToCart"], ["cd[content_name]", "Pink Tee"]]);
+  assert.deepEqual(meta.params, [["id", "123"], ["ev", "AddToCart"], ["cd[content_name]", "Pink Tee"], ["fbp", FBP]]);
   assert.equal(meta.status, "200");
 
   const beacon = records.find(r => r.url.endsWith("/beacon"));
@@ -155,7 +159,7 @@ test("records third-party requests with params, body and cookies", async () => {
   assert.equal(beacon.type, "beacon");
   assert.deepEqual(JSON.parse(beacon.body.value), { event: "add_to_cart", item: "Pink Tee" });
 
-  const pixel = records.find(r => r.url.endsWith("/pixel"));
+  const pixel = records.find(r => r.url.includes("/pixel"));
   assert.equal(pixel.company, "Other");
   assert.deepEqual(pixel.cookies, [["uid", "abc12345xyz"]]);
 
@@ -180,4 +184,45 @@ test("starts fresh when the tab moves to a different site", async () => {
     return rs.length >= 4 ? rs : null;
   });
   assert.ok(records.every(r => r.topUrl.includes("other.test")), "no records left over from shop.test");
+});
+
+test("popup shows what the page told trackers, and the toolbar count", async () => {
+  // The store tab now shows other.test (previous test). Find its tab id from an extension page.
+  const tabId = await driver.executeAsyncScript(`
+    const done = arguments[arguments.length - 1];
+    browser.runtime.sendMessage({ type: "listTabs" })
+      .then(tabs => done(tabs.find(t => new URL(t.url).hostname === "other.test").tabId));
+  `);
+  await openExtensionPage(`popup/popup.html?tab=${tabId}`);
+
+  const meta = await waitFor(async () => {
+    const cards = await driver.findElements({ css: ".company" });
+    for (const card of cards) {
+      const text = await card.getText();
+      if (text.startsWith("Meta")) {
+        return text;
+      }
+    }
+    return null;
+  });
+  assert.match(meta, /What you did\s+You added “Pink Tee” to your cart/i);
+
+  // The ID detector links the cookie value sent to two companies, names it, and names the cookie.
+  assert.match(await driver.findElement({ id: "shared-list" }).getText(),
+    /^Meta's ID for your browser \(cookie “_fbp”\)\s+→ Meta, tracker\.test/);
+  assert.equal(await driver.findElement({ id: "headline" }).getText(), "These companies got information about you on this page");
+  assert.match(await driver.findElement({ id: "recipients" }).getText(), /^Meta · 2 things$/);
+
+  // Technical details are hidden until switched on.
+  const tech = await driver.findElement({ css: ".company .tech" });
+  assert.equal(await tech.isDisplayed(), false);
+  await driver.findElement({ id: "technical" }).click();
+  assert.equal(await tech.isDisplayed(), true);
+  assert.match(await tech.getText(), /cd\[content_name\]\s+Pink Tee/);
+
+  const badge = await driver.executeAsyncScript(`
+    const done = arguments[arguments.length - 1];
+    browser.browserAction.getBadgeText({ tabId: ${tabId} }).then(done);
+  `);
+  assert.equal(badge, "2"); // cart item + Meta browser ID
 });

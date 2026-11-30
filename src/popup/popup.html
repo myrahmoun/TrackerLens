@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tracker Lens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div id="site" class="muted"></div>
+    <h1 id="headline"></h1>
+    <div id="recipients" class="recipients"></div>
+    <details id="others" hidden>
+      <summary id="others-summary"></summary>
+      <p id="others-list" class="muted"></p>
+    </details>
+  </header>
+  <main>
+    <section id="shared" class="shared" hidden>
+      <h2>Shared between companies</h2>
+      <p class="muted">When companies get the same ID, they can combine what each knows about you.</p>
+      <ul id="shared-list"></ul>
+      <details id="events" hidden>
+        <summary id="events-summary"></summary>
+        <div id="events-body"></div>
+      </details>
+    </section>
+    <section id="this-page"></section>
+    <details id="earlier" hidden>
+      <summary>Earlier on this site</summary>
+      <div id="earlier-list"></div>
+    </details>
+  </main>
+  <footer>
+    <label><input id="technical" type="checkbox"> Show technical details</label>
+    <button id="inspector" type="button">All requests ↗</button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
