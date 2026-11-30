@@ -80,3 +80,39 @@ export function leakCollector(company, data, technical) {
     },
   };
 }
+
+// Every [field, value] a request sent: URL parameters, form/JSON body, ;key=value path segments.
+// JSON inside a parameter or body is opened up ("ad" = {"loc": …} -> ["ad.loc", …]).
+export function sentValues(record) {
+  const out = [];
+  const add = (key, value) => {
+    if (typeof value === "string" && /^[[{]/.test(value)) {
+      try {
+        return walk(JSON.parse(value), key);
+      } catch { /* not JSON */ }
+    }
+    out.push([key, String(value)]);
+  };
+  const walk = (v, key) => {
+    if (v && typeof v === "object") {
+      Object.entries(v).forEach(([k, x]) => walk(x, key ? `${key}.${k}` : k));
+    } else if (v !== null && v !== undefined) {
+      out.push([key, String(v)]);
+    }
+  };
+  (record.params || []).forEach(([k, v]) => add(k, v));
+  const path = (record.url || "").split("?")[0];
+  for (const part of path.split(";").slice(1)) {
+    const i = part.indexOf("=");
+    if (i > 0) {
+      add(part.slice(0, i), part.slice(i + 1));
+    }
+  }
+  const body = record.body;
+  if (body?.kind === "form") {
+    body.value.forEach(([k, vs]) => vs.forEach(v => add(k, v)));
+  } else if (body?.kind === "text") {
+    add("body", body.value);
+  }
+  return out;
+}

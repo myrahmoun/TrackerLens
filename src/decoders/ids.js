@@ -6,6 +6,7 @@
 import { getBaseDomain } from "../vendor/privacybadger/basedomain.js";
 import { estimateMaxEntropy } from "../vendor/privacybadger/entropy.js";
 import mdfp from "../vendor/privacybadger/multiDomainFirstParties.js";
+import { sentValues } from "./common.js";
 
 const DECODED = new Set(["Meta", "Google", "TikTok", "Pinterest"]);
 const MIN_LENGTH = 12;
@@ -26,38 +27,6 @@ function companyOf(record) {
   const base = getBaseDomain(record.trackerHost);
   const name = owner.get(base) || base;
   return FRIENDLY[name] || name;
-}
-
-// Every [field, value] a request sent: URL parameters, form/JSON body, ;key=value path segments.
-function sentValues(record) {
-  const out = [...(record.params || [])];
-  const path = (record.url || "").split("?")[0];
-  for (const part of path.split(";").slice(1)) {
-    const i = part.indexOf("=");
-    if (i > 0) {
-      out.push([part.slice(0, i), part.slice(i + 1)]);
-    }
-  }
-  const body = record.body;
-  if (body?.kind === "form") {
-    body.value.forEach(([k, vs]) => vs.forEach(v => out.push([k, v])));
-  } else if (body?.kind === "text") {
-    let json;
-    try {
-      json = JSON.parse(body.value);
-    } catch {
-      out.push(["body", body.value]);
-    }
-    const walk = (v, key) => {
-      if (v && typeof v === "object") {
-        Object.entries(v).forEach(([k, x]) => walk(x, key ? `${key}.${k}` : k));
-      } else if (v !== null && v !== undefined) {
-        out.push([key, String(v)]);
-      }
-    };
-    walk(json, "");
-  }
-  return out;
 }
 
 // IDs are long, random-looking, and contain digits (hashes, UUIDs, random numbers); words and CSS names don't.
