@@ -1,0 +1,127 @@
+{
+  "init": {
+    "company": "Pinterest",
+    "method": "GET",
+    "type": "xmlhttprequest",
+    "url": "https://ct.pinterest.com/v3/?tid=2617937555867&ov=%7B%22page_name%22%3A%22100%25+Cotton+Oversized+Sweater+%7C+Gap%22%2C%22page_category%22%3A%22%22%7D&pd=%7B%22opt_out_type%22%3A%22%22%2C%22st%22%3A%22%22%2C%22country%22%3A%22%22%2C%22external_id%22%3A%5B%5D%2C%22np%22%3A%22tealium%22%7D&event=init&ad=%7B%22loc%22%3A%22https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLID%23pdp-page-content%22%2C%22ref%22%3A%22https%3A%2F%2Fwww.google.com%2F%22%2C%22if%22%3Afalse%2C%22sh%22%3A982%2C%22sw%22%3A1512%2C%22mh%22%3A%22140d4362%22%2C%22is_eu%22%3Atrue%7D&cb=1700000000000",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID",
+    "params": [
+      [
+        "tid",
+        "2617937555867"
+      ],
+      [
+        "ov",
+        "{\"page_name\":\"100% Cotton Oversized Sweater | Gap\",\"page_category\":\"\"}"
+      ],
+      [
+        "pd",
+        "{\"opt_out_type\":\"\",\"st\":\"\",\"country\":\"\",\"external_id\":[],\"np\":\"tealium\"}"
+      ],
+      [
+        "event",
+        "init"
+      ],
+      [
+        "ad",
+        "{\"loc\":\"https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID#pdp-page-content\",\"ref\":\"https://www.google.com/\",\"if\":false,\"sh\":982,\"sw\":1512,\"mh\":\"140d4362\",\"is_eu\":true}"
+      ],
+      [
+        "cb",
+        "1700000000000"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "pagevisit_product": {
+    "company": "Pinterest",
+    "method": "GET",
+    "type": "xmlhttprequest",
+    "url": "https://ct.pinterest.com/v3/?event=pagevisit&ed=%7B%22currency%22%3A%22USD%22%2C%22line_items%22%3A%5B%7B%22product_id%22%3A%22820732%22%2C%22product_name%22%3A%22100%25+Cotton+Oversized+Sweater%22%2C%22product_brand%22%3A%22GAP%22%7D%5D%2C%22event_id%22%3A%22FAKE_EVENT_ID%22%7D&tid=2617937555867&cb=1700000000000&dep=5%2CEVENT_TAGS_ABSENT&pd=%7B%22opt_out_type%22%3A%22%22%2C%22st%22%3A%22%22%2C%22country%22%3A%22%22%2C%22external_id%22%3A%5B%5D%2C%22np%22%3A%22tealium%22%2C%22pin_unauth%22%3A%22FAKE_PIN_UNAUTH%22%7D&ad=%7B%22loc%22%3A%22https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLID%23pdp-page-content%22%2C%22ref%22%3A%22https%3A%2F%2Fwww.google.com%2F%22%2C%22if%22%3Afalse%2C%22sh%22%3A982%2C%22sw%22%3A1512%2C%22mh%22%3A%22140d4362%22%2C%22is_eu%22%3Afalse%2C%22is_restricted_region%22%3Afalse%7D",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID",
+    "params": [
+      [
+        "event",
+        "pagevisit"
+      ],
+      [
+        "ed",
+        "{\"currency\":\"USD\",\"line_items\":[{\"product_id\":\"820732\",\"product_name\":\"100% Cotton Oversized Sweater\",\"product_brand\":\"GAP\"}],\"event_id\":\"FAKE_EVENT_ID\"}"
+      ],
+      [
+        "tid",
+        "2617937555867"
+      ],
+      [
+        "cb",
+        "1700000000000"
+      ],
+      [
+        "dep",
+        "5,EVENT_TAGS_ABSENT"
+      ],
+      [
+        "pd",
+        "{\"opt_out_type\":\"\",\"st\":\"\",\"country\":\"\",\"external_id\":[],\"np\":\"tealium\",\"pin_unauth\":\"FAKE_PIN_UNAUTH\"}"
+      ],
+      [
+        "ad",
+        "{\"loc\":\"https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID#pdp-page-content\",\"ref\":\"https://www.google.com/\",\"if\":false,\"sh\":982,\"sw\":1512,\"mh\":\"140d4362\",\"is_eu\":false,\"is_restricted_region\":false}"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "user_endpoint": {
+    "company": "Pinterest",
+    "method": "GET",
+    "type": "xmlhttprequest",
+    "url": "https://ct.pinterest.com/user/?event=pagevisit&ed=%7B%22currency%22%3A%22USD%22%2C%22line_items%22%3A%5B%7B%22product_id%22%3A%22820732%22%2C%22product_name%22%3A%22100%25+Cotton+Oversized+Sweater%22%2C%22product_brand%22%3A%22GAP%22%7D%5D%2C%22event_id%22%3A%22FAKE_EVENT_ID%22%7D&tid=2617937555867&cb=1700000000000&dep=5%2CEVENT_TAGS_ABSENT",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID",
+    "params": [
+      [
+        "event",
+        "pagevisit"
+      ],
+      [
+        "ed",
+        "{\"currency\":\"USD\",\"line_items\":[{\"product_id\":\"820732\",\"product_name\":\"100% Cotton Oversized Sweater\",\"product_brand\":\"GAP\"}],\"event_id\":\"FAKE_EVENT_ID\"}"
+      ],
+      [
+        "tid",
+        "2617937555867"
+      ],
+      [
+        "cb",
+        "1700000000000"
+      ],
+      [
+        "dep",
+        "5,EVENT_TAGS_ABSENT"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "helper_frame": {
+    "company": "Pinterest",
+    "method": "GET",
+    "type": "sub_frame",
+    "url": "https://ct.pinterest.com/ct.html",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID",
+    "params": [],
+    "body": null,
+    "cookies": []
+  },
+  "script": {
+    "company": "Pinterest",
+    "method": "GET",
+    "type": "script",
+    "url": "https://s.pinimg.com/ct/core.js",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLID",
+    "params": [],
+    "body": null,
+    "cookies": []
+  }
+}

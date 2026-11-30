@@ -1,0 +1,320 @@
+[
+  {
+    "company": "Meta",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://www.facebook.com/tr/",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "cookies": [],
+    "body": {
+      "kind": "form",
+      "value": [
+        [
+          "id",
+          [
+            "871989579671874"
+          ]
+        ],
+        [
+          "ev",
+          [
+            "ViewContent"
+          ]
+        ],
+        [
+          "dl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content"
+          ]
+        ],
+        [
+          "rl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1"
+          ]
+        ],
+        [
+          "cd[content_ids]",
+          [
+            "[\"1188295022\"]"
+          ]
+        ],
+        [
+          "cd[content_name]",
+          [
+            "[\"CashSoft Oversized Rollneck Sweater\"]"
+          ]
+        ],
+        [
+          "cd[content_type]",
+          [
+            "product_group"
+          ]
+        ],
+        [
+          "cd[currency]",
+          [
+            "USD"
+          ]
+        ],
+        [
+          "cd[value]",
+          [
+            "89.95"
+          ]
+        ],
+        [
+          "sw",
+          [
+            "1512"
+          ]
+        ],
+        [
+          "sh",
+          [
+            "982"
+          ]
+        ],
+        [
+          "ud[external_id]",
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        ],
+        [
+          "a",
+          [
+            "tmtealium"
+          ]
+        ],
+        [
+          "fbp",
+          [
+            "fb.1.1700000000000.1234567890"
+          ]
+        ],
+        [
+          "pmd[description]",
+          [
+            "Shop Gap's CashSoft Oversized Rollneck Sweater: Supersoft cotton-blend sweater. In an oversized fit and slightly cropped length., Rollneck., Long sleeves with drop shoulders., Product #1188295"
+          ]
+        ],
+        [
+          "tz",
+          [
+            "-300"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "company": "Meta",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://www.facebook.com/tr/",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "cookies": [],
+    "body": {
+      "kind": "form",
+      "value": [
+        [
+          "id",
+          [
+            "871989579671874"
+          ]
+        ],
+        [
+          "ev",
+          [
+            "PageView"
+          ]
+        ],
+        [
+          "dl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content"
+          ]
+        ],
+        [
+          "rl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1"
+          ]
+        ],
+        [
+          "sw",
+          [
+            "1512"
+          ]
+        ],
+        [
+          "sh",
+          [
+            "982"
+          ]
+        ],
+        [
+          "ud[external_id]",
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        ],
+        [
+          "a",
+          [
+            "tmtealium"
+          ]
+        ],
+        [
+          "fbp",
+          [
+            "fb.1.1700000000000.1234567890"
+          ]
+        ],
+        [
+          "pid",
+          [
+            "1188295022"
+          ]
+        ],
+        [
+          "pl",
+          [
+            "https://www.gap.com/browse/product.do?pid=11882950220003"
+          ]
+        ],
+        [
+          "pmd[title]",
+          [
+            "CashSoft Oversized Rollneck Sweater | Gap"
+          ]
+        ],
+        [
+          "pmd[description]",
+          [
+            "Shop Gap's CashSoft Oversized Rollneck Sweater: Supersoft cotton-blend sweater. In an oversized fit and slightly cropped length., Rollneck., Long sleeves with drop shoulders., Product #1188295"
+          ]
+        ],
+        [
+          "tz",
+          [
+            "-300"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "company": "Meta",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://www.facebook.com/tr/",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "cookies": [],
+    "body": {
+      "kind": "form",
+      "value": [
+        [
+          "id",
+          [
+            "871989579671874"
+          ]
+        ],
+        [
+          "ev",
+          [
+            "SubscribedButtonClick"
+          ]
+        ],
+        [
+          "dl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content"
+          ]
+        ],
+        [
+          "rl",
+          [
+            "https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1"
+          ]
+        ],
+        [
+          "cd[buttonFeatures]",
+          [
+            "{\"classList\":\"catnav--item--link sw_mega-nav__category-link fds__core-web-subhead\",\"destination\":\"https://www.gap.com/browse/men/gift-shop?cid=1119476&nav=meganav%3AMen%3ANew%20%26%20Featured%3AThe%20Gap%20Gift%20Shop\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"The Gap Gift Shop\",\"numChildButtons\":0,\"tag\":\"a\",\"type\":null,\"name\":\"\"}"
+          ]
+        ],
+        [
+          "cd[buttonText]",
+          [
+            "The Gap Gift Shop"
+          ]
+        ],
+        [
+          "cd[formFeatures]",
+          [
+            "[]"
+          ]
+        ],
+        [
+          "cd[pageFeatures]",
+          [
+            "{\"title\":\"CashSoft Oversized Rollneck Sweater | Gap\"}"
+          ]
+        ],
+        [
+          "sw",
+          [
+            "1512"
+          ]
+        ],
+        [
+          "sh",
+          [
+            "982"
+          ]
+        ],
+        [
+          "ud[external_id]",
+          [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        ],
+        [
+          "a",
+          [
+            "tmtealium"
+          ]
+        ],
+        [
+          "fbp",
+          [
+            "fb.1.1700000000000.1234567890"
+          ]
+        ],
+        [
+          "pmd[description]",
+          [
+            "Shop Gap's CashSoft Oversized Rollneck Sweater: Supersoft cotton-blend sweater. In an oversized fit and slightly cropped length., Rollneck., Long sleeves with drop shoulders., Product #1188295"
+          ]
+        ],
+        [
+          "tz",
+          [
+            "-300"
+          ]
+        ],
+        [
+          "es",
+          [
+            "automatic"
+          ]
+        ]
+      ]
+    }
+  }
+]

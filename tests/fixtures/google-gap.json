@@ -1,0 +1,452 @@
+{
+  "ads_view_item": {
+    "company": "Google",
+    "method": "GET",
+    "type": "script",
+    "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/1069567947/?random=FAKE_FST&cv=11&fst=FAKE_FST&bg=ffffff&guid=ON&async=1&en=view_item&gtm=45be6bh1v882372044za200zb9164931322zd9164931322xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~117776795~120213116~120385422~120469145~120469153~121246026~121246034&u_w=1512&u_h=982&url=https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLAW&ref=https%3A%2F%2Fwww.google.com%2F&rcb=17&frm=0&tiba=100%25%20Cotton%20Oversized%20Sweater%20%7C%20Gap&did=dYmQxMT&gdid=dYmQxMT&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=FAKE_AUIDDC&data=event%3Dview_item%3Bgoogle_business_vertical%3Dretail%3Bid%3D820732&ept=9&rfmt=3&fmt=4",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [
+      [
+        "random",
+        "FAKE_FST"
+      ],
+      [
+        "cv",
+        "11"
+      ],
+      [
+        "fst",
+        "FAKE_FST"
+      ],
+      [
+        "bg",
+        "ffffff"
+      ],
+      [
+        "guid",
+        "ON"
+      ],
+      [
+        "async",
+        "1"
+      ],
+      [
+        "en",
+        "view_item"
+      ],
+      [
+        "gtm",
+        "45be6bh1v882372044za200zb9164931322zd9164931322xecxf1"
+      ],
+      [
+        "gcd",
+        "13l3l3l3l1l1"
+      ],
+      [
+        "dma",
+        "0"
+      ],
+      [
+        "tag_exp",
+        "115938466~115938468~117776795~120213116~120385422~120469145~120469153~121246026~121246034"
+      ],
+      [
+        "u_w",
+        "1512"
+      ],
+      [
+        "u_h",
+        "982"
+      ],
+      [
+        "url",
+        "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW"
+      ],
+      [
+        "ref",
+        "https://www.google.com/"
+      ],
+      [
+        "rcb",
+        "17"
+      ],
+      [
+        "frm",
+        "0"
+      ],
+      [
+        "tiba",
+        "100% Cotton Oversized Sweater | Gap"
+      ],
+      [
+        "did",
+        "dYmQxMT"
+      ],
+      [
+        "gdid",
+        "dYmQxMT"
+      ],
+      [
+        "hn",
+        "www.googleadservices.com"
+      ],
+      [
+        "npa",
+        "0"
+      ],
+      [
+        "pscdl",
+        "noapi"
+      ],
+      [
+        "auid",
+        "FAKE_AUIDDC"
+      ],
+      [
+        "data",
+        "event=view_item;google_business_vertical=retail;id=820732"
+      ],
+      [
+        "ept",
+        "9"
+      ],
+      [
+        "rfmt",
+        "3"
+      ],
+      [
+        "fmt",
+        "4"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "ccm_page_view_sdl": {
+    "company": "Google",
+    "method": "POST",
+    "type": "xmlhttprequest",
+    "url": "https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=1&auid=FAKE_AUIDDC&dt=100%25%20Cotton%20Oversized%20Sweater%20%7C%20Gap&tid=DC-6900831&en=page_view&gclid=FAKE_GCLAW&gclsrc=aw.ds&dl=https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLAW&dr=https%3A%2F%2Fwww.google.com%2F&scrsrc=www.googletagmanager.com&gad_source=1&gad_source_src=2&lps=1&rnd=FAKE_RND&gclaw=FAKE_GCLAW&navt=n&npa=0&sdl=W3sibiI6IjEwMCUgQ290dG9uIE92ZXJzaXplZCBTd2VhdGVyIiwiaSI6IjgyMDczMjA1MiIsImIiOiJHYXAiLCJvIjpbeyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDA0In0seyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDAyIn0seyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDAwIn1dfV0&gtm=45fe6bh1v9164931322za208zd9164931322xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~117776795~120213116~120385423~120469145~120469153~121246026~121246034&tft=FAKE_TFT&tfd=3948&_gsid=FAKE__GSID&tids=DC-6900831&fmt=8",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [
+      [
+        "rcb",
+        "0"
+      ],
+      [
+        "frm",
+        "0"
+      ],
+      [
+        "apvc",
+        "1"
+      ],
+      [
+        "auid",
+        "FAKE_AUIDDC"
+      ],
+      [
+        "dt",
+        "100% Cotton Oversized Sweater | Gap"
+      ],
+      [
+        "tid",
+        "DC-6900831"
+      ],
+      [
+        "en",
+        "page_view"
+      ],
+      [
+        "gclid",
+        "FAKE_GCLAW"
+      ],
+      [
+        "gclsrc",
+        "aw.ds"
+      ],
+      [
+        "dl",
+        "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW"
+      ],
+      [
+        "dr",
+        "https://www.google.com/"
+      ],
+      [
+        "scrsrc",
+        "www.googletagmanager.com"
+      ],
+      [
+        "gad_source",
+        "1"
+      ],
+      [
+        "gad_source_src",
+        "2"
+      ],
+      [
+        "lps",
+        "1"
+      ],
+      [
+        "rnd",
+        "FAKE_RND"
+      ],
+      [
+        "gclaw",
+        "FAKE_GCLAW"
+      ],
+      [
+        "navt",
+        "n"
+      ],
+      [
+        "npa",
+        "0"
+      ],
+      [
+        "sdl",
+        "W3sibiI6IjEwMCUgQ290dG9uIE92ZXJzaXplZCBTd2VhdGVyIiwiaSI6IjgyMDczMjA1MiIsImIiOiJHYXAiLCJvIjpbeyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDA0In0seyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDAyIn0seyJwIjoiMzEuMDAiLCJjdSI6IlVTRCIsImEiOjAsInMiOiI4MjA3MzIwNTIwMDAwIn1dfV0"
+      ],
+      [
+        "gtm",
+        "45fe6bh1v9164931322za208zd9164931322xecxf1"
+      ],
+      [
+        "gcd",
+        "13l3l3l3l1l1"
+      ],
+      [
+        "dma",
+        "0"
+      ],
+      [
+        "tag_exp",
+        "115938466~115938468~117776795~120213116~120385423~120469145~120469153~121246026~121246034"
+      ],
+      [
+        "tft",
+        "FAKE_TFT"
+      ],
+      [
+        "tfd",
+        "3948"
+      ],
+      [
+        "_gsid",
+        "FAKE__GSID"
+      ],
+      [
+        "tids",
+        "DC-6900831"
+      ],
+      [
+        "fmt",
+        "8"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "ccm_view_item_new_customer": {
+    "company": "Google",
+    "method": "POST",
+    "type": "xmlhttprequest",
+    "url": "https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=0&auid=FAKE_AUIDDC&dt=100%25%20Cotton%20Oversized%20Sweater%20%7C%20Gap&tid=AW-1069567947&en=view_item&gclid=FAKE_GCLAW&gclsrc=aw.ds&dl=https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLAW&dr=https%3A%2F%2Fwww.google.com%2F&scrsrc=www.googletagmanager.com&gad_source=1&gad_source_src=2&lps=1&rnd=FAKE_RND&gclaw=FAKE_GCLAW&navt=n&npa=0&ep.new_customer=0&did=dYmQxMT&gdid=dYmQxMT&gtm=45be6bh1v882372044za200zb9164931322zd9164931322xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~117776795~120213116~120385422~120469145~120469153~121246026~121246034&tft=FAKE_TFT&tfd=4194&_gsid=FAKE__GSID&tids=AW-1069567947&fmt=8",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [
+      [
+        "rcb",
+        "17"
+      ],
+      [
+        "frm",
+        "0"
+      ],
+      [
+        "apvc",
+        "0"
+      ],
+      [
+        "auid",
+        "FAKE_AUIDDC"
+      ],
+      [
+        "dt",
+        "100% Cotton Oversized Sweater | Gap"
+      ],
+      [
+        "tid",
+        "AW-1069567947"
+      ],
+      [
+        "en",
+        "view_item"
+      ],
+      [
+        "gclid",
+        "FAKE_GCLAW"
+      ],
+      [
+        "gclsrc",
+        "aw.ds"
+      ],
+      [
+        "dl",
+        "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW"
+      ],
+      [
+        "dr",
+        "https://www.google.com/"
+      ],
+      [
+        "scrsrc",
+        "www.googletagmanager.com"
+      ],
+      [
+        "gad_source",
+        "1"
+      ],
+      [
+        "gad_source_src",
+        "2"
+      ],
+      [
+        "lps",
+        "1"
+      ],
+      [
+        "rnd",
+        "FAKE_RND"
+      ],
+      [
+        "gclaw",
+        "FAKE_GCLAW"
+      ],
+      [
+        "navt",
+        "n"
+      ],
+      [
+        "npa",
+        "0"
+      ],
+      [
+        "ep.new_customer",
+        "0"
+      ],
+      [
+        "did",
+        "dYmQxMT"
+      ],
+      [
+        "gdid",
+        "dYmQxMT"
+      ],
+      [
+        "gtm",
+        "45be6bh1v882372044za200zb9164931322zd9164931322xecxf1"
+      ],
+      [
+        "gcd",
+        "13l3l3l3l1l1"
+      ],
+      [
+        "dma",
+        "0"
+      ],
+      [
+        "tag_exp",
+        "115938466~115938468~117776795~120213116~120385422~120469145~120469153~121246026~121246034"
+      ],
+      [
+        "tft",
+        "FAKE_TFT"
+      ],
+      [
+        "tfd",
+        "4194"
+      ],
+      [
+        "_gsid",
+        "FAKE__GSID"
+      ],
+      [
+        "tids",
+        "AW-1069567947"
+      ],
+      [
+        "fmt",
+        "8"
+      ]
+    ],
+    "body": null,
+    "cookies": [
+      [
+        "GCL_AW_P",
+        "FAKE"
+      ],
+      [
+        "GCL_DC_P",
+        "FAKE"
+      ]
+    ]
+  },
+  "floodlight": {
+    "company": "Google",
+    "method": "GET",
+    "type": "sub_frame",
+    "url": "https://6900831.fls.doubleclick.net/activityi;src=6900831;type=gap_r0;cat=gap_r0;rcb=0;ord=FAKE_MATCH_ID;npa=0;auiddc=FAKE_AUIDDC;gcldc=FAKE_GCLAW;gclgs=1;gclst=3945;gcllp=35764150;gclaw=FAKE_GCLAW;u1=7;u14=gap%3Abrowse%3AWomen%3A%3A%3Aproduct%3A100%25%20Cotton%20Oversized%20Sweater%3A;u15=Product;u16=https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLAW%23pdp-page-content;u17=820732;pscdl=noapi;frm=0;_tu=IFA;gtm=45fe6bh1v9164931322za200zd9164931322xecxf1;gcd=13l3l3l3l1l1;gcldc_src=2_1;dma=0;dc_fmt=2;tag_exp=115938466~115938468~117776795~120213116~120385423~120469145~120469153~121246026~121246034;epver=2;ref=https%3A%2F%2Fwww.google.com%2F;match_id=FAKE_MATCH_ID;dc_random=1796060779_Ox9hnS1_GYItydJ1hgYhNaRg2CfOqXAh_g;_dc_test=1;~oref=https%3A%2F%2Fwww.gap.com%2Fbrowse%2Fproduct.do%3Fpid%3D820732052%26vid%3D1%26tid%3Dgppl000102%26kwid%3D1%26ap%3D7%26ds_agid%3D23428845594-196422332852%26gclsrc%3Daw.ds%26gad_source%3D1%26gad_campaignid%3D23428845594%26gclid%3DFAKE_GCLAW?",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [],
+    "body": null,
+    "cookies": []
+  },
+  "cookie_sync": {
+    "company": "Google",
+    "method": "GET",
+    "type": "image",
+    "url": "https://cm.g.doubleclick.net/pixel?google_nid=tealium_dmp&google_cm&tealium_vid=FAKE_TEALIUM_VID&tealium_account=gapinc&tealium_profile=main",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [
+      [
+        "google_nid",
+        "tealium_dmp"
+      ],
+      [
+        "google_cm",
+        ""
+      ],
+      [
+        "tealium_vid",
+        "FAKE_TEALIUM_VID"
+      ],
+      [
+        "tealium_account",
+        "gapinc"
+      ],
+      [
+        "tealium_profile",
+        "main"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  },
+  "script": {
+    "company": "Google",
+    "method": "GET",
+    "type": "script",
+    "url": "https://www.googletagmanager.com/gtag/js?id=DC-6900831",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=820732052&vid=1&tid=gppl000102&kwid=1&ap=7&ds_agid=23428845594-196422332852&gclsrc=aw.ds&gad_source=1&gad_campaignid=23428845594&gclid=FAKE_GCLAW",
+    "params": [
+      [
+        "id",
+        "DC-6900831"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  }
+}

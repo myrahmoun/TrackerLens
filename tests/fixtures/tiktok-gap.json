@@ -1,0 +1,124 @@
+{
+  "view_content": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics.tiktok.com/api/v2/pixel",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event\": \"ViewContent\", \"event_id\": \"FAKE_EVENT_ID\", \"message_id\": \"FAKEPART-FAKEPART\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:46:25.408Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\"}, \"page\": {\"url\": \"https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content\", \"referrer\": \"https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART-FAKEPART\", \"pageview_id\": \"FAKE_PAGEVIEW_ID\", \"variation_id\": \"default\", \"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"css\": 1, \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\"}, \"properties\": {\"value\": 89.95, \"currency\": \"USD\", \"content_type\": \"product_group\", \"content_name\": \"CashSoft Oversized Rollneck Sweater\", \"content_category\": \"GAP\", \"content_id\": \"1188295022\"}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}}"
+    },
+    "cookies": [
+      [
+        "_ttp",
+        "FAKE"
+      ]
+    ]
+  },
+  "pageview": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics.tiktok.com/api/v2/pixel",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event\": \"Pageview\", \"event_id\": \"FAKE_EVENT_ID\", \"message_id\": \"FAKEPART-FAKEPART\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:46:25.409Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\"}, \"page\": {\"url\": \"https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content\", \"referrer\": \"https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART-FAKEPART\", \"pageview_id\": \"FAKE_PAGEVIEW_ID\", \"variation_id\": \"default\", \"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\"}, \"properties\": {}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}}"
+    },
+    "cookies": [
+      [
+        "_ttp",
+        "FAKE"
+      ]
+    ]
+  },
+  "engaged_session": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics.tiktok.com/api/v2/pixel",
+    "topUrl": "https://www.gap.com/browse/men/gift-shop?cid=1119476&nav=meganav%3AMen%3ANew%20%26%20Featured%3AThe%20Gap%20Gift%20Shop",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event\": \"EngagedSession\", \"event_id\": \"\", \"message_id\": \"FAKEPART-FAKEPART\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:47:13.131Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\"}, \"page\": {\"url\": \"https://www.gap.com/browse/men/gift-shop?cid=1119476&nav=meganav%3AMen%3ANew%20%26%20Featured%3AThe%20Gap%20Gift%20Shop\", \"referrer\": \"https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART-FAKEPART\", \"pageview_id\": \"FAKEPART::FAKEPART-FAKEPART\", \"variation_id\": \"default\", \"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\"}, \"properties\": {\"lpv_trigger_type\": \"second_jump\"}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}}"
+    },
+    "cookies": [
+      [
+        "_ttp",
+        "FAKE"
+      ]
+    ]
+  },
+  "click_add_to_bag": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=907276152&vid=1&pcid=1119476&cid=3058146&nav=meganav%3AMen%3ANew+%26+Featured%3AThe+Gap+Gift+Shop",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event_id\": \"\", \"message_id\": \"FAKE_MESSAGE_ID\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:47:17.771Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\", \"codes\": \"FAKEPART\"}, \"page\": {\"url\": \"https://www.gap.com/browse/product.do?pid=907276152&vid=1&pcid=1119476&cid=3058146&nav=meganav%3AMen%3ANew+%26+Featured%3AThe+Gap+Gift+Shop#pdp-page-content\", \"referrer\": \"https://www.gap.com/browse/men/gift-shop?cid=1119476&nav=meganav%3AMen%3ANew%20%26%20Featured%3AThe%20Gap%20Gift%20Shop\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART\", \"pageview_id\": \"FAKE_PAGEVIEW_ID\", \"variation_id\": \"default\", \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\", \"index\": 2, \"sessions\": [{\"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"pixel_code\": \"FAKEPART\"}]}, \"properties\": {}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}, \"action\": \"Click\", \"auto_collected_properties\": {\"page_trigger\": \"Click\", \"trigger_element\": {\"tag\": \"SPAN\", \"attributes\": {\"class\": \"fds_button__label\", \"id\": \"FAKE_ID\"}, \"inner_text\": \"Add to Bag\", \"xpath\": \"/HTML/body[1]/main[1]/div[1]/div[3]/div[1]/div[1]/div[2]/div[1]/div[2]/div[3]/div[1]/div[6]/div[1]/div[1]/div[1]/button[1]/span[1]\", \"num_child_buttons\": 0, \"timestamp\": \"2026-11-30T17:47:17.768Z\", \"position\": {\"x\": 1080.4000244140625, \"y\": 633.2833251953125}}}}"
+    },
+    "cookies": [
+      [
+        "_ttp",
+        "FAKE"
+      ]
+    ]
+  },
+  "metadata": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event_id\": \"\", \"message_id\": \"FAKE_MESSAGE_ID\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:46:25.618Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\", \"codes\": \"FAKEPART\"}, \"page\": {\"url\": \"https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content\", \"referrer\": \"https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART\", \"pageview_id\": \"FAKEPART::FAKEPART\", \"variation_id\": \"default\", \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\", \"index\": 0, \"sessions\": [{\"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"pixel_code\": \"FAKEPART\"}]}, \"properties\": {}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}, \"action\": \"Metadata\", \"auto_collected_properties\": {\"page_trigger\": \"PageView\", \"content_data\": {\"open_graph\": \"{}\", \"microdata\": \"[]\", \"json_ld\": \"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Product\\\",\\\"brand\\\":{\\\"@type\\\":\\\"Brand\\\",\\\"name\\\":\\\"Gap\\\"},\\\"description\\\":\\\"Supersoft cotton-blend sweater. In an oversized fit and slightly cropped length. Rollneck. Long sleeves with drop shoulders. Product #1188295\\\",\\\"name\\\":\\\"CashSoft Oversized Rollneck Sweater\\\",\\\"productID\\\":\\\"1188295022\\\",\\\"reviews\\\":[],\\\"offers\\\":[{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/OutOfStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220003\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220003\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/InStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220009\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220009\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/OutOfStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220001\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220001\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/OutOfStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220005\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220005\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/OutOfStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220002\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220002\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/InStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220000\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220000\\\"},{\\\"@type\\\":\\\"Offer\\\",\\\"availability\\\":\\\"https://schema.org/OutOfStock\\\",\\\"image\\\":\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"itemCondition\\\":\\\"https://schema.org/NewCondition\\\",\\\"price\\\":\\\"89.95\\\",\\\"priceCurrency\\\":\\\"USD\\\",\\\"seller\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Gap\\\"},\\\"sku\\\":\\\"11882950220004\\\",\\\"url\\\":\\\"https://www.gap.com/browse/product.do?pid=11882950220004\\\"}],\\\"aggregateRating\\\":{\\\"@type\\\":\\\"AggregateRating\\\",\\\"ratingCount\\\":20,\\\"ratingValue\\\":2.5},\\\"image\\\":[\\\"https://www.gap.com/webcontent/0063/502/531/cn63502531.jpg\\\",\\\"https://www.gap.com/webcontent/0063/502/014/cn63502014.jpg\\\",\\\"https://www.gap.com/webcontent/0063/502/307/cn63502307.jpg\\\",\\\"https://www.gap.com/webcontent/0063/502/023/cn63502023.jpg\\\",\\\"https://www.gap.com/webcontent/0063/613/848/cn63613848.jpg\\\",\\\"https://www.gap.com/webcontent/0063/757/987/cn63757987.jpg\\\",\\\"https://www.gap.com/webcontent/0063/758/013/cn63758013.jpg\\\",\\\"https://www.gap.com/webcontent/0064/158/197/cn64158197.jpg\\\",\\\"https://www.gap.com/webcontent/0063/758/023/cn63758023.jpg\\\",\\\"https://www.gap.com/webcontent/0063/920/624/cn63920624.jpg\\\",\\\"https://www.gap.com/webcontent/0063/609/759/cn63609759.jpg\\\",\\\"https://www.gap.com/webcontent/0063/609/798/cn63609798.jpg\\\",\\\"https://www.gap.com/webcontent/0063/609/811/cn63609811.jpg\\\",\\\"https://www.gap.com/webcontent/0063/609/808/cn63609808.jpg\\\",\\\"https://www.gap.com/webcontent/0063/651/073/cn63651073.jpg\\\",\\\"https://www.gap.com/webcontent/0063/651/076/cn63651076.jpg\\\",\\\"https://www.gap.com/webcontent/0063/651/090/cn63651090.jpg\\\",\\\"https://www.gap.com/webcontent/0063/651/094/cn63651094.jpg\\\",\\\"https://www.gap.com/webcontent/0064/117/592/cn64117592.jpg\\\",\\\"https://www.gap.com/webcontent/0064/117/644/cn64117644.jpg\\\",\\\"https://www.gap.com/webcontent/0064/117/640/cn64117640.jpg\\\",\\\"https://www.gap.com/webcontent/0064/117/646/cn64117646.jpg\\\",\\\"https://www.gap.com/webcontent/0063/730/873/cn63730873.jpg\\\",\\\"https://www.gap.com/webcontent/0063/730/878/cn63730878.jpg\\\",\\\"https://www.gap.com/webcontent/0063/730/888/cn63730888.jpg\\\",\\\"https://www.gap.com/webcontent/0063/730/905/cn63730905.jpg\\\",\\\"https://www.gap.com/webcontent/0063/481/815/cn63481815.jpg\\\",\\\"https://www.gap.com/webcontent/0063/481/817/cn63481817.jpg\\\",\\\"https://www.gap.com/webcontent/0064/158/186/cn64158186.jpg\\\",\\\"https://www.gap.com/webcontent/0063/587/014/cn63587014.jpg\\\",\\\"https://www.gap.com/webcontent/0064/218/846/cn64218846.jpg\\\",\\\"https://www.gap.com/webcontent/0064/096/200/cn64096200.jpg\\\",\\\"https://www.gap.com/webcontent/0063/686/182/cn63686182.jpg\\\",\\\"https://www.gap.com/webcontent/0063/686/207/cn63686207.jpg\\\",\\\"https://www.gap.com/webcontent/0063/701/808/cn63701808.jpg\\\"],\\\"color\\\":\\\"Black ellis\\\"},{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"BreadcrumbList\\\",\\\"itemListElement\\\":[{\\\"@type\\\":\\\"ListItem\\\",\\\"position\\\":1,\\\"item\\\":{\\\"@id\\\":\\\"https://www.gap.com/browse/women?cid=5643&bc=true&nav=breadcrumbs%3AWomen%3A%3A\\\",\\\"name\\\":\\\"Women\\\"}},{\\\"@type\\\":\\\"ListItem\\\",\\\"position\\\":2,\\\"item\\\":{\\\"@id\\\":\\\"https://www.gap.com/browse/category.do?cid=5745&bc=true#pageId=0&department=136\\\",\\\"name\\\":\\\"Sweaters\\\"}}]}]\", \"meta\": \"{\\\"title\\\":\\\"CashSoft Oversized Rollneck Sweater | Gap\\\",\\\"meta:description\\\":\\\"Shop Gap's CashSoft Oversized Rollneck Sweater: Supersoft cotton-blend sweater. In an oversized fit and slightly cropped length., Rollneck., Long sleeves with drop shoulders., Product #1188295\\\"}\"}}}"
+    },
+    "cookies": [
+      [
+        "_ttp",
+        "FAKE"
+      ]
+    ]
+  },
+  "enrich_ipv6": {
+    "company": "TikTok",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [],
+    "body": {
+      "kind": "text",
+      "value": "{\"event\": \"EnrichIpv6\", \"event_id\": \"FAKE_EVENT_ID\", \"message_id\": \"FAKEPART-FAKEPART#source=2\", \"is_onsite\": false, \"timestamp\": \"2026-11-30T17:46:25.408Z\", \"context\": {\"ad\": {\"sdk_env\": \"external\", \"jsb_status\": 2}, \"device\": {\"platform\": \"pc\"}, \"user\": {\"anonymous_id\": \"FAKE_ANONYMOUS_ID\", \"external_id\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\"}, \"pixel\": {\"code\": \"FAKEPART\", \"runtime\": \"1\"}, \"page\": {\"url\": \"https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like&vid=1#pdp-page-content\", \"referrer\": \"https://www.gap.com/browse/product.do?pid=1182595062&rrec=true&mlink=5050%2C12413545%2CPDP_gapproduct1_rr_1&clink=12413545&recommendation_response_id=c491969089a84448b6fdefda03b60b96&parent_product_id=820732&carousel_name=Customers%20also%20viewed&vid=1\", \"load_progress\": \"2\"}, \"library\": {\"name\": \"pixel.js\", \"version\": \"2.2.1\"}, \"session_id\": \"FAKEPART::FAKEPART-FAKEPART\", \"pageview_id\": \"FAKE_PAGEVIEW_ID\", \"variation_id\": \"default\", \"csid\": \"FAKE_CSID\", \"page_csid\": \"FAKEPART::FAKEPART\", \"csct\": 1, \"css\": 1, \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:160.0) Gecko/20100101 Firefox/160.0\"}, \"properties\": {\"value\": 89.95, \"currency\": \"USD\", \"content_type\": \"product_group\", \"content_name\": \"CashSoft Oversized Rollneck Sweater\", \"content_category\": \"GAP\", \"content_id\": \"1188295022\"}, \"partner\": \"Tealium\", \"signal_diagnostic_labels\": {\"raw_email\": {\"label\": \"missing\"}, \"raw_auto_email\": {\"label\": \"missing\"}, \"raw_phone\": {\"label\": \"missing\"}, \"raw_auto_phone\": {\"label\": \"missing\"}, \"hashed_email\": {\"label\": \"missing\"}, \"hashed_phone\": {\"label\": \"missing\"}, \"raw_eb_email\": {\"label\": \"missing\"}, \"raw_eb_phone\": {\"label\": \"missing\"}, \"hashed_eb_email\": {\"label\": \"missing\"}, \"hashed_eb_phone\": {\"label\": \"missing\"}}, \"trigger_event\": \"ViewContent\"}"
+    },
+    "cookies": []
+  },
+  "script": {
+    "company": "TikTok",
+    "method": "GET",
+    "type": "script",
+    "url": "https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=FAKEPART&lib=ttq",
+    "topUrl": "https://www.gap.com/browse/product.do?pid=1188295022&rrec=true&mlink=5050,12413545,PDP_gapproduct2_rr_2&clink=12413545&recommendation_response_id=8aa0063de0d64001a80a7629e20e0333&parent_product_id=1182595&carousel_name=You%20might%20also%20like",
+    "params": [
+      [
+        "sdkid",
+        "FAKEPART"
+      ],
+      [
+        "lib",
+        "ttq"
+      ]
+    ],
+    "body": null,
+    "cookies": []
+  }
+}
