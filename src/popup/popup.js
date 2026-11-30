@@ -43,17 +43,27 @@ function techView(leak) {
       el("tr", {}, el("td", { textContent: k }), el("td", { textContent: short(v), title: String(v) })))) : null);
 }
 
+// For the "Other trackers" card: who received each fact.
+function recipientsLine(leak) {
+  if (!leak.recipients) {
+    return null;
+  }
+  const shown = leak.recipients.slice(0, 5);
+  const more = leak.recipients.length - shown.length;
+  return el("div", { className: "to", textContent: `→ ${shown.join(", ")}${more ? ` and ${more} more` : ""}` });
+}
+
 function companyCard(group) {
   const facts = group.leaks.filter(l => l.kind !== "other").length;
-  const card = el("article", { className: "company", id: `card-${group.company}` },
+  const card = el("article", { className: "company", id: `card-${group.company.replace(" ", "-")}` },
     el("h2", {},
-      el("span", { className: `c-${group.company}`, textContent: group.company }),
+      el("span", { className: `c-${group.company.replace(" ", "-")}`, textContent: group.company }),
       el("span", { className: "muted", textContent: facts ? `learned ${plural(facts, "thing")}` : "" })));
   for (const kind of Object.keys(KIND_TITLES)) {
     const leaks = group.leaks.filter(l => l.kind === kind);
     if (leaks.length) {
       card.append(el("h3", { textContent: KIND_TITLES[kind] }),
-        el("ul", {}, ...leaks.map(l => el("li", { className: kind }, l.text, techView(l)))));
+        el("ul", {}, ...leaks.map(l => el("li", { className: kind }, l.text, recipientsLine(l), techView(l)))));
     }
   }
   return card;
@@ -64,7 +74,7 @@ function renderRecipients(s) {
   const any = s.thisPage.length || s.otherTrackers.length;
   $("headline").textContent = !s.site ? "Open a website to see what it shares about you." :
     any ? "These companies got information about you on this page" : "Nothing sent to trackers on this page yet";
-  $("recipients").replaceChildren(...s.thisPage.map((g) => {
+  $("recipients").replaceChildren(...s.thisPage.filter(g => g.company !== "Other trackers").map((g) => {
     const facts = g.leaks.filter(l => l.kind !== "other").length;
     const chip = el("button", { type: "button", className: "chip" },
       el("span", { className: `c-${g.company}`, textContent: g.company }),

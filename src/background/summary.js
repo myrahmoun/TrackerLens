@@ -1,6 +1,7 @@
 // Turns a tab's recorded requests into what the popup shows. Pure: no browser APIs.
 
 import { companyOf, findLinks } from "../decoders/ids.js";
+import { OTHER_TRACKERS } from "../decoders/urls.js";
 
 const KIND_ORDER = ["did", "identity", "looking", "other"];
 
@@ -15,6 +16,9 @@ function mergeLeaks(entries) {
       byKey.set(key, merged);
     }
     merged.count++;
+    if (leak.recipients) {
+      merged.recipients = [...new Set([...(merged.recipients || []), ...leak.recipients])].sort();
+    }
     for (const [k, v] of leak.fields) {
       merged.fieldMap.set(k, v); // latest value wins
     }
@@ -61,7 +65,8 @@ function groupByCompany(leaks) {
       leaks: list.sort((a, b) =>
         KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.firstTime - b.firstTime),
     }))
-    .sort((a, b) => facts(b.leaks) - facts(a.leaks)); // stable: ties keep first-appearance order
+    // Most informed first (stable: ties keep first-appearance order); undecoded trackers last.
+    .sort((a, b) => (a.company === OTHER_TRACKERS) - (b.company === OTHER_TRACKERS) || facts(b.leaks) - facts(a.leaks));
 }
 
 const keyOf = l => `${l.company}|${l.kind}|${l.kind === "other" ? "" : l.text}`;

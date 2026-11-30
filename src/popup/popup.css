@@ -26,6 +26,8 @@ main { padding: 0 12px 8px; }
 .company ul { margin: 0; padding-left: 18px; }
 .company li { margin: 3px 0; overflow-wrap: anywhere; }
 .company li.other { color: var(--muted); }
+.company .to { color: var(--muted); font-size: 12px; }
+.c-Other-trackers { color: var(--muted); }
 
 .tech { margin: 4px 0 6px; font-size: 11px; color: var(--muted); }
 .tech table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 2px; }
