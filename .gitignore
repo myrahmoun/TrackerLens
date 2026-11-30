@@ -1,1 +1,6 @@
 badger/
+node_modules/
+web-ext-artifacts/
+.DS_Store
+# Exports from real browsing contain tracking IDs.
+samples/

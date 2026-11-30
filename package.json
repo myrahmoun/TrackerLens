@@ -1,0 +1,17 @@
+{
+  "name": "tracker-lens",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "web-ext run",
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.54.0",
+    "web-ext": "^10.8.0"
+  }
+}
