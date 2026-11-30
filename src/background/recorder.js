@@ -1,12 +1,14 @@
 // Recorder: observes (never blocks) every third-party request and keeps it per tab, in memory.
 
 import { getBaseDomain, identify, isThirdPartyRequest, uncloak } from "../decoders/companies.js";
+import { decode } from "../decoders/index.js";
 
 const MAX_REQUESTS_PER_TAB = 5000;
 const MAX_BODY_CHARS = 100000;
 const URL_FILTER = { urls: ["http://*/*", "https://*/*"] };
 
-// tabId -> { site, generation, requests: [] }
+// tabId -> { site, generation, pageStart, requests: [] }
+// pageStart: time the address last changed (full load or in-page navigation), for "On this page".
 const tabs = new Map();
 // requestId -> latest record, while the request is in flight
 const inFlight = new Map();
@@ -14,6 +16,11 @@ const inFlight = new Map();
 let version = 0;
 let generation = 0;
 let nextId = 0;
+const changeListeners = [];
+
+function notifyChange(tabId) {
+  changeListeners.forEach(fn => fn(tabId));
+}
 
 function touch(record) {
   record.version = ++version;
@@ -31,7 +38,7 @@ function hostOf(url) {
 function getTab(tabId, site) {
   let tab = tabs.get(tabId);
   if (!tab || tab.site !== site) {
-    tab = { site, generation: ++generation, requests: [] };
+    tab = { site, generation: ++generation, pageStart: 0, requests: [] };
     tabs.set(tabId, tab);
   }
   return tab;
@@ -92,7 +99,8 @@ function onBeforeRequest(details) {
   }
 
   if (details.type === "main_frame") {
-    getTab(details.tabId, getBaseDomain(host));
+    getTab(details.tabId, getBaseDomain(host)).pageStart = details.timeStamp;
+    notifyChange(details.tabId);
     return;
   }
 
@@ -137,6 +145,7 @@ function onBeforeRequest(details) {
     cookies: [],
     status: null,
   };
+  record.leaks = decode(record);
   touch(record);
 
   const tab = getTab(details.tabId, getBaseDomain(siteHost));
@@ -146,6 +155,19 @@ function onBeforeRequest(details) {
   }
   // Redirects reuse the requestId; the newest hop becomes the in-flight record.
   inFlight.set(details.requestId, record);
+  if (record.leaks.length) {
+    notifyChange(details.tabId);
+  }
+}
+
+// In-page navigations (e.g. pushState) change the address without a new page load.
+function onTabUpdated(tabId, changeInfo) {
+  const tab = tabs.get(tabId);
+  const host = changeInfo.url && hostOf(changeInfo.url);
+  if (tab && host && getBaseDomain(host) === tab.site) {
+    tab.pageStart = Date.now();
+    notifyChange(tabId);
+  }
 }
 
 function onSendHeaders(details) {
@@ -183,7 +205,17 @@ export function start() {
   browser.webRequest.onBeforeRedirect.addListener(onBeforeRedirect, URL_FILTER);
   browser.webRequest.onCompleted.addListener(onDone, URL_FILTER);
   browser.webRequest.onErrorOccurred.addListener(onDone, URL_FILTER);
+  browser.tabs.onUpdated.addListener(onTabUpdated);
   browser.tabs.onRemoved.addListener(tabId => tabs.delete(tabId));
+}
+
+// Called with a tabId whenever that tab gets new leaks or a new page.
+export function onChange(listener) {
+  changeListeners.push(listener);
+}
+
+export function getTabState(tabId) {
+  return tabs.get(tabId);
 }
 
 export function getTabSummary(tabId) {
@@ -209,5 +241,6 @@ export function clearTab(tabId) {
   if (tab) {
     tab.requests = [];
     tab.generation = ++generation;
+    notifyChange(tabId);
   }
 }
