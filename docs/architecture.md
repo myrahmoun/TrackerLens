@@ -27,9 +27,9 @@ network ──webRequest (observe)──┘
 | **Tracker identification** | Maps request domain → company (Meta, Google, TikTok, Pinterest, or "other known tracker" from the seed list). Uses Privacy Badger's domain helpers. |
 | **Decoders** (one per tracker) | Turn a recorded request into leaks: `{company, kind, text, certainty, fields}`. `kind`: did / looking / identity / other. `certainty`: decoded / detected / unrecognized. Entry point: `decoders/index.js`. |
 | **Generic URL decoder** | For any tracker: pulls the page URL and referrer out of a request and extracts product names and search terms. |
-| **ID detector** | Flags cookie values and hashed emails/phones that appear in a request (adapted from Privacy Badger's cookie-sharing check). |
-| **Tab store** | Per-tab leak events, grouped into "this page" / "earlier on this site". Resets on new site, splits on URL change. In memory only. |
-| **Popup** | Plain-language list grouped by company. A "details" toggle shows fields and the raw request. Toolbar badge shows the count for the current page. |
+| **ID detector** (`decoders/ids.js`) | Finds the same ID-like value (long, random, with digits; Privacy Badger's entropy check) sent to 2+ companies, or taken from the site's cookies by an undecoded tracker. Names it from its fields (customer ID, browser ID…). One-page-only matches are reported as event codes. |
+| **Tab store** | Recorder keeps requests (with decoded leaks) per tab, in memory; resets on a new site. `summary.js` merges identical leaks, drops vaguer duplicates, and splits "this page" (since the address last changed) from "earlier on this site". |
+| **Popup** | Top to bottom: who got information on this page (companies + other trackers), IDs shared between companies, then a plain-language card per company. "Show technical details" reveals fields, certainty and send count. Toolbar badge: count for the current page. |
 | **Inspector** | Raw view of every captured request: for writing decoders, choosing test stores, and as the "technical details" view. |
 
 ## Build order
