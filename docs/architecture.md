@@ -25,7 +25,7 @@ network ──webRequest (observe)──┘
 | **Recorder** (background) | Observes every third-party request with `webRequest`, never blocking. Captures URL, query, POST body, cookies sent, tab, and timestamp. |
 | **Page hooks** (content script → page world) | Wraps `fbq`, `gtag`/`dataLayer`, `ttq`, `pintrk` to capture events as the site sends them, before they are encoded. A backup for requests that are hard to decode. |
 | **Tracker identification** | Maps request domain → company (Meta, Google, TikTok, Pinterest, or "other known tracker" from the seed list). Uses Privacy Badger's domain helpers. |
-| **Decoders** (one per tracker) | Turn a raw request or hook event into a leak event: `{company, kind, summary, fields, raw, certainty}`. |
+| **Decoders** (one per tracker) | Turn a recorded request into leaks: `{company, kind, text, certainty, fields}`. `kind`: did / looking / identity / other. `certainty`: decoded / detected / unrecognized. Entry point: `decoders/index.js`. |
 | **Generic URL decoder** | For any tracker: pulls the page URL and referrer out of a request and extracts product names and search terms. |
 | **ID detector** | Flags cookie values and hashed emails/phones that appear in a request (adapted from Privacy Badger's cookie-sharing check). |
 | **Tab store** | Per-tab leak events, grouped into "this page" / "earlier on this site". Resets on new site, splits on URL change. In memory only. |
