@@ -13,11 +13,11 @@
 ## Next steps
 
 All planned components are built and checked on 4 stores, including search (Dick's). The basic version in `docs/goals.md` is done. Next:
-- Decide name/ID, then prepare a store build (`npm run build`).
+- Store release: listing draft in `docs/store/listing.md`; icon done. Still needed: add-on ID, support contact, version 1.0.0, screenshots, then `npm run build` and upload.
 
 ## Open questions
 
-1. Name and add-on ID ("Tracker Lens" / `tracker-lens@example.org` are placeholders).
-2. Ship the inspector? It's now linked from the popup as "All requests". (Leaning: yes.)
+1. Add-on ID (`tracker-lens@example.org` is a placeholder; name stays "Tracker Lens").
+2. Memory limits kept as is (5,000 requests/tab, 100 KB/body).
 3. Commit pending: fixes from the 3 new stores.
 4. Firefox's pending update blocked test launches (admin prompts); test profiles now disable update checks.
