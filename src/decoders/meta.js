@@ -22,7 +22,10 @@ const EVENTS = {
   CompleteRegistration: () => "You created an account",
   Subscribe: () => "You subscribed",
   Contact: () => "You contacted the business",
-  SubscribedButtonClick: (p, d) => `You clicked the “${cleanText(d.get("cd[buttonText]")) || "unnamed"}” button`,
+  SubscribedButtonClick: (p, d) => {
+    const text = cleanText(d.get("cd[buttonText]"));
+    return /[a-z]/i.test(text) ? `You clicked the “${text}” button` : "You clicked a button"; // e.g. a cart count "0"
+  },
 };
 
 // Personal data Meta accepts for matching you to a Meta account ("advanced matching").
@@ -33,7 +36,7 @@ const PERSONAL = {
 };
 
 // Pixel plumbing that says nothing about you.
-const TECHNICAL = /^(id|ev|v|r|a|o|ts|it|eid|es|ec|cf|coo|iw|if|ic|imft|iss|tm|rqm|aems|plt|cs_est|est_fired|hmd|pid|pl|cd\[(buttonFeatures|formFeatures|pageFeatures)\]|(expv2|ie|mft|ap|aud|cud|ncud|pmd\[contents\])(\[.*)?)$/;
+const TECHNICAL = /^(id|ev|v|r|a|o|ts|it|eid|es|ec|cf|coo|iw|if|ic|imft|iss|tm|rqm|aems|plt|cs_est|est_fired|hmd|pid|pl|ler|ss|ss_rks|pm|hrl|cs_cc|dlc|rlc|pmd\[keywords\]|ups\[.*\]|cd\[(buttonFeatures|formFeatures|pageFeatures)\]|(expv2|ie|mft|ap|aud|cud|ncud|pmd\[contents\])(\[.*)?)$/;
 
 function isMetaPixel(record) {
   try {
@@ -103,6 +106,14 @@ export function decodeMeta(record) {
       leaks.add("identity", SHA256.test(data.get(key)) ?
         `Your ${label}, scrambled (hashed). Meta can still match it to your account.` :
         `Your ${label}, unscrambled`, "decoded", [key]);
+    }
+  }
+
+  // Newer pixels repeat custom data without the cd[…] wrapper (content_name next to cd[content_name]).
+  for (const k of data.keys()) {
+    const base = k.replace(/\[.*$/, "");
+    if (data.has(`cd[${base}]`)) {
+      leaks.skip(k);
     }
   }
 

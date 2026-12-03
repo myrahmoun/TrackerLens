@@ -6,6 +6,7 @@ import { SHA256, cleanText, describeProduct, leakCollector, money, shortUrl } fr
 
 const EVENTS = {
   addtocart: (p) => `You added ${p} to your cart`,
+  viewcontent: (p) => `You viewed ${p}`,
   checkout: (p) => `You bought ${p}`,
   search: (p, d) => `You searched for “${cleanText(d.get("ed.search_query")) || "something"}”`,
   signup: () => "You signed up",
@@ -16,7 +17,7 @@ const EVENTS = {
 // pagevisit is only an action when it names a product.
 const SILENT_EVENTS = /^(init|pagevisit)$/;
 
-const TECHNICAL = /^(tid|cb|dep|event|ed\.event_id|ed\.currency|pd\.np|pd\.opt_out_type|ad\.(if|mh|is_eu|is_restricted_region|unauthIdDataSource))$/;
+const TECHNICAL = /^(tid|cb|dep|event|stc|ed\.(event_id|currency|np|gtm_version)|pd\.(np|opt_out_type|gtm_version|aem_source\..*)|ad\.(if|mh|is_eu|is_restricted_region|unauthIdDataSource))$/;
 
 function flattenInto(data, value, prefix) {
   if (value && typeof value === "object") {
@@ -50,6 +51,7 @@ function product(data) {
   const value = data.get("ed.value") ?? field("product_price")[0];
   return describeProduct({
     names: field("product_name"),
+    variants: field("product_variant"),
     ids: field("product_id"),
     price: money(value, data.get("ed.currency") || "USD"),
   });

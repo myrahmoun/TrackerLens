@@ -3,12 +3,10 @@
 // Leak shape: see meta.js. Leaks for undecoded trackers go to company "Other trackers",
 // with `recipients` naming who received them.
 
-import { companyOf } from "./ids.js";
-import { cleanText, sentValues, shortUrl } from "./common.js";
+import { EMAIL, cleanText, sentValues, shortUrl } from "./common.js";
+import { reportTo } from "./companies.js";
 import { getBaseDomain } from "../vendor/privacybadger/basedomain.js";
 
-const DECODED = new Set(["Meta", "Google", "TikTok", "Pinterest"]);
-export const OTHER_TRACKERS = "Other trackers";
 
 const SEARCH_KEYS = new Set(["q", "query", "search", "searchterm", "search_term", "search_query", "searchtext", "keyword", "keywords", "k", "text"]);
 
@@ -22,7 +20,6 @@ const CLICK_IDS = {
 const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
 // Fields holding the previous page: ref, referrer, http_referrer, ad.ref, Meta's rl, Google's dr.
 const REFERRER_FIELD = /(ref|(^|\.)(rl|dr)$)/i;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 function baseOf(url) {
   try {
@@ -46,16 +43,14 @@ function addressesSent(record) {
 }
 
 export function decodeUrls(record) {
-  const decoded = DECODED.has(record.company);
-  if (!decoded && record.company !== "Known tracker") {
-    return []; // other third parties (fonts, CDNs…) aren't trackers we report on
+  const target = reportTo(record);
+  if (!target) {
+    return [];
   }
-  const company = decoded ? record.company : OTHER_TRACKERS;
-  const recipient = decoded ? record.company : companyOf(record);
+  const { company, decoded, extra } = target;
+  const recipient = decoded ? company : extra.recipients[0];
   const leaks = [];
-  const add = (kind, text, fields) => leaks.push({
-    company, kind, text, certainty: "decoded", fields, ...(decoded ? {} : { recipients: [recipient] }),
-  });
+  const add = (kind, text, fields) => leaks.push({ company, kind, text, certainty: "decoded", fields, ...extra });
 
   for (const [url, field] of addressesSent(record)) {
     let u;

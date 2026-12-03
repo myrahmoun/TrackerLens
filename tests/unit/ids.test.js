@@ -68,3 +68,32 @@ test("domains of one owner count as one company", () => {
   ]);
   assert.deepEqual(links, { ids: [], events: null });
 });
+
+test("product codes are not IDs for you, even when the page address has them in another case", () => {
+  const code = "24NIKMDNKLWRTRVRKMNS";
+  const links = findLinks([
+    req("Meta", "www.facebook.com", "p/24nikmdnklwrtrvrkmns", { "cd[content_ids]": code }),
+    req("Known tracker", "api.truefitcorp.com", "a", { productId: code }),
+    req("Known tracker", "collect.adobedc.net", "b", { ref: code }),
+  ]);
+  assert.deepEqual(links, { ids: [], events: null });
+});
+
+test("one company on two domains with the same name counts once", () => {
+  const links = findLinks([
+    req("Known tracker", "sync.tpmn.co.kr", "a", { tpmn_nid: "26a681017b4fdc02f3aef3aa921ede3e" }),
+    req("Known tracker", "sync.tpmn.io", "b", { tpmn_nid: "26a681017b4fdc02f3aef3aa921ede3e" }),
+  ]);
+  assert.deepEqual(links, { ids: [], events: null });
+});
+
+test("names Adobe's and AppNexus' IDs", () => {
+  const { ids: found } = findLinks([
+    req("Known tracker", "edge.adobedc.net", "a", { ECID: "20982438638298238101824957057881185882" }),
+    req("Known tracker", "beacon.riskified.com", "b", { sid: "20982438638298238101824957057881185882" }),
+    req("Known tracker", "gum.criteo.com", "a", { appnxsid: "2419072137927543832" }),
+    req("Known tracker", "mediawallahscript.com", "b", { uid: "2419072137927543832" }),
+  ]);
+  assert.deepEqual(found.map(l => l.label).sort(), [
+    "Adobe's ID for your browser", "AppNexus (Xandr)'s ID for your browser, used in ad auctions"]);
+});

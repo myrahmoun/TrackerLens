@@ -1,0 +1,416 @@
+{
+  "ga4_batch_variant": {
+    "company": "Google",
+    "method": "POST",
+    "type": "xmlhttprequest",
+    "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-80JGCF4NMJ&gtm=45je6c20v873088831za200zb889397952zd889397952xf1&_p=FAKE__P&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&gdid=dN2ZkMj.dNTU0Yz.dYmNjMT&_eu=EAAAAGQC&cid=FAKE_CID&excid=FAKE_EXCID&frm=0&ir=1&pscdl=denied&rcb=18&sr=1512x982&ul=en-us&gaf=2&tag_exp=115616985~115938466~115938469~120213116~120385422~124324575~124324583&dt=Luxe%20Sateen%20Sheet%20Set%20%7C%20Softest%20100%25%20Cotton%20Sheets%20%7C%20Brooklinen&dl=https%3A%2F%2Fwww.brooklinen.com%2Fproducts%2Fluxe-core-sheet-set%3Fvariant%3D67631804252250&sid=FAKE_SID&sct=1&seg=1&dr=https%3A%2F%2Fwww.brooklinen.com%2F%3Fcountry%3DUS&_tu=AAI&_s=1&tfd=1107",
+    "topUrl": "https://www.brooklinen.com/products/luxe-core-sheet-set?variant=67631804252250",
+    "params": [
+      [
+        "v",
+        "2"
+      ],
+      [
+        "tid",
+        "G-80JGCF4NMJ"
+      ],
+      [
+        "gtm",
+        "45je6c20v873088831za200zb889397952zd889397952xf1"
+      ],
+      [
+        "_p",
+        "FAKE__P"
+      ],
+      [
+        "gcs",
+        "G101"
+      ],
+      [
+        "gcd",
+        "13p3t3p3p5l1"
+      ],
+      [
+        "npa",
+        "1"
+      ],
+      [
+        "dma_cps",
+        "-"
+      ],
+      [
+        "dma",
+        "0"
+      ],
+      [
+        "gdid",
+        "dN2ZkMj.dNTU0Yz.dYmNjMT"
+      ],
+      [
+        "_eu",
+        "EAAAAGQC"
+      ],
+      [
+        "cid",
+        "FAKE_CID"
+      ],
+      [
+        "excid",
+        "FAKE_EXCID"
+      ],
+      [
+        "frm",
+        "0"
+      ],
+      [
+        "ir",
+        "1"
+      ],
+      [
+        "pscdl",
+        "denied"
+      ],
+      [
+        "rcb",
+        "18"
+      ],
+      [
+        "sr",
+        "1512x982"
+      ],
+      [
+        "ul",
+        "en-us"
+      ],
+      [
+        "gaf",
+        "2"
+      ],
+      [
+        "tag_exp",
+        "115616985~115938466~115938469~120213116~120385422~124324575~124324583"
+      ],
+      [
+        "dt",
+        "Luxe Sateen Sheet Set | Softest 100% Cotton Sheets | Brooklinen"
+      ],
+      [
+        "dl",
+        "https://www.brooklinen.com/products/luxe-core-sheet-set?variant=67631804252250"
+      ],
+      [
+        "sid",
+        "FAKE_SID"
+      ],
+      [
+        "sct",
+        "1"
+      ],
+      [
+        "seg",
+        "1"
+      ],
+      [
+        "dr",
+        "https://www.brooklinen.com/?country=US"
+      ],
+      [
+        "_tu",
+        "AAI"
+      ],
+      [
+        "_s",
+        "1"
+      ],
+      [
+        "tfd",
+        "1107"
+      ]
+    ],
+    "body": {
+      "kind": "text",
+      "value": "en=page_view&_ee=1&edid=FAKE_EDID&ep.shopify_event_name=page_viewed&evnid=FAKE_EVNID&dp=%2Fproducts%2Fluxe-core-sheet-set\r\nen=view_item&_ee=1&pr1=idshopify_US_FAKE_ORD_67631804252250~nmLuxe%20Sateen%20Core%20Sheet%20Set~brBrooklinen~caSheets~pr229~vaTandem%20Stripe%20in%20Night%20Sky%20%2F%20Queen~qt1~k0sku~v0COR-LXS-Q276~k1variant_id~v167631804252250&edid=FAKE_EDID&ep.shopify_event_name=product_viewed&evnid=FAKE_EVNID&ep.ecomm_prodid=shopify_US_FAKE_ORD_67631804252250&epn.ecomm_totalvalue=229&ep.ecomm_pagetype=product&epn.value=229&_et=1&cu=USD",
+      "truncated": false
+    },
+    "cookies": [],
+    "trackerHost": "www.google-analytics.com"
+  },
+  "floodlight_add_to_cart": {
+    "company": "Google",
+    "method": "GET",
+    "type": "image",
+    "url": "https://ade.googlesyndication.com/ddm/activity/src=11096279;type=non-s0;cat=addto0;rcb=10;qty=1;cost=229.00;ord=FAKE_ORD;npa=1;u1=COR-LXS-Q276;u2=FAKE_ORD;u3=67631804252250;u4=Sheets;gdid=dN2ZkMj.dNTU0Yz.dYmNjMT;pscdl=denied;frm=0;user_data_mode=a;_tu=KAIE;gtm=45fe6c20h1v9188115299z876478298za200zb889397952zd889397952xeaxf1;gcs=G101;gcd=13q3v3q3q5l1;dma_cps=-;dma=0;dc_fmt=8;tag_exp=0~115616986~115938466~115938468~120213116~120385422;epver=2;ref=https%3A%2F%2Fwww.brooklinen.com%2F%3Fcountry%3DUS;~oref=https%3A%2F%2Fwww.brooklinen.com%2Fproducts%2Fluxe-core-sheet-set%3Fvariant%3D67631804252250?",
+    "topUrl": "https://www.brooklinen.com/products/luxe-core-sheet-set?variant=67631804252250",
+    "params": [],
+    "body": null,
+    "cookies": [],
+    "trackerHost": "ade.googlesyndication.com"
+  },
+  "yotpo_email": {
+    "company": "Known tracker",
+    "method": "GET",
+    "type": "xmlhttprequest",
+    "url": "https://loyalty.yotpo.com/api/v2/customers?customer_email=someone%40example.com&country_iso_code=null&with_referral_code=false&with_history=true&guid=FAKE_UID&api_key=T3wVnRUloj0KZNBMW3TqSQtt",
+    "topUrl": "https://www.brooklinen.com/?country=US",
+    "params": [
+      [
+        "customer_email",
+        "someone@example.com"
+      ],
+      [
+        "country_iso_code",
+        "null"
+      ],
+      [
+        "with_referral_code",
+        "false"
+      ],
+      [
+        "with_history",
+        "true"
+      ],
+      [
+        "guid",
+        "FAKE_UID"
+      ],
+      [
+        "api_key",
+        "T3wVnRUloj0KZNBMW3TqSQtt"
+      ]
+    ],
+    "body": null,
+    "cookies": [],
+    "trackerHost": "loyalty.yotpo.com"
+  },
+  "meta_duplicate_fields": {
+    "company": "Meta",
+    "method": "POST",
+    "type": "beacon",
+    "url": "https://www.facebook.com/tr/",
+    "topUrl": "https://www.gymshark.com/?srsltid=AY6E962S-85eIfshngf1xvz_2yy3oEnrB_gKh7PsMr-P630uGalELOiB",
+    "params": [],
+    "body": {
+      "kind": "form",
+      "value": [
+        [
+          "id",
+          [
+            "1263319854288554"
+          ]
+        ],
+        [
+          "ev",
+          [
+            "ViewContent"
+          ]
+        ],
+        [
+          "dl",
+          [
+            "https://www.gymshark.com/products/gymshark-x-analis-zip-up-hoodie-pullovers-brown-aw26"
+          ]
+        ],
+        [
+          "rl",
+          [
+            "https://www.google.com/"
+          ]
+        ],
+        [
+          "if",
+          [
+            "false"
+          ]
+        ],
+        [
+          "ts",
+          [
+            "FAKE_TS"
+          ]
+        ],
+        [
+          "iw",
+          [
+            "false"
+          ]
+        ],
+        [
+          "cd[content_name]",
+          [
+            "gymshark x analis zip up hoodie"
+          ]
+        ],
+        [
+          "cd[content_category]",
+          [
+            "womens>apparel>pullovers>full_zip_hoodie"
+          ]
+        ],
+        [
+          "cd[content_ids]",
+          [
+            "[6806751674570]"
+          ]
+        ],
+        [
+          "cd[content_type]",
+          [
+            "product"
+          ]
+        ],
+        [
+          "cd[value]",
+          [
+            "64.00"
+          ]
+        ],
+        [
+          "cd[currency]",
+          [
+            "USD"
+          ]
+        ],
+        [
+          "sw",
+          [
+            "1512"
+          ]
+        ],
+        [
+          "sh",
+          [
+            "982"
+          ]
+        ],
+        [
+          "v",
+          [
+            "2.9.441"
+          ]
+        ],
+        [
+          "r",
+          [
+            "stable"
+          ]
+        ],
+        [
+          "ec",
+          [
+            "2"
+          ]
+        ],
+        [
+          "o",
+          [
+            "12318"
+          ]
+        ],
+        [
+          "aems",
+          [
+            "0;0"
+          ]
+        ],
+        [
+          "fbp",
+          [
+            "FAKE_FBP"
+          ]
+        ],
+        [
+          "ler",
+          [
+            "other"
+          ]
+        ],
+        [
+          "pmd[locale]",
+          [
+            "en-US"
+          ]
+        ],
+        [
+          "plt",
+          [
+            "380"
+          ]
+        ],
+        [
+          "iss",
+          [
+            "1"
+          ]
+        ],
+        [
+          "imft",
+          [
+            "1"
+          ]
+        ],
+        [
+          "tz",
+          [
+            "-300"
+          ]
+        ],
+        [
+          "content_name",
+          [
+            "gymshark x analis zip up hoodie"
+          ]
+        ],
+        [
+          "content_category",
+          [
+            "womens>apparel>pullovers>full_zip_hoodie"
+          ]
+        ],
+        [
+          "content_ids[0]",
+          [
+            "6806751674570"
+          ]
+        ],
+        [
+          "content_type",
+          [
+            "product"
+          ]
+        ],
+        [
+          "value",
+          [
+            "64.00"
+          ]
+        ],
+        [
+          "currency",
+          [
+            "USD"
+          ]
+        ],
+        [
+          "it",
+          [
+            "FAKE_IT"
+          ]
+        ],
+        [
+          "coo",
+          [
+            "false"
+          ]
+        ],
+        [
+          "rqm",
+          [
+            "SB"
+          ]
+        ]
+      ]
+    },
+    "cookies": [],
+    "trackerHost": "www.facebook.com"
+  }
+}

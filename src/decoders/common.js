@@ -1,6 +1,7 @@
 // Helpers shared by decoders.
 
 export const SHA256 = /^[a-f0-9]{64}$/;
+export const EMAIL = /^[\w.%+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}$/i;
 
 // Collapse whitespace and cap length (scraped text can contain line breaks and leftovers).
 export function cleanText(text, max = 60) {
@@ -29,11 +30,13 @@ export function money(value, currency = "USD") {
   }
 }
 
-// "“Pink Tee” ($24.00)", "product #123", or "" if nothing is known.
-export function describeProduct({ names = [], ids = [], price = "" }) {
-  const what = names.length ? names.map(n => `“${cleanText(n)}”`).join(", ") :
-    ids.length ? `product #${ids.join(", #")}` : "";
-  return [what, price && (what ? `(${price})` : price)].filter(Boolean).join(" ");
+// "“Pink Tee” (Pink / M) ($24.00)", "product #123", "an item ($24.00)", or "" if nothing is known.
+// `variants` line up with `names` (size, color…). A zero price says nothing and is left out.
+export function describeProduct({ names = [], ids = [], variants = [], price = "" }) {
+  const named = names.map((n, i) => `“${cleanText(n)}”${variants[i] ? ` (${cleanText(variants[i], 40)})` : ""}`);
+  const what = named.length ? named.join(", ") : ids.length ? `product #${ids.join(", #")}` : "";
+  const cost = /^\D*0(\.0+)?$/.test(price) ? "" : price;
+  return what ? [what, cost && `(${cost})`].filter(Boolean).join(" ") : cost ? `an item (${cost})` : "";
 }
 
 // URL parameters plus form-body fields as one Map. First value wins.

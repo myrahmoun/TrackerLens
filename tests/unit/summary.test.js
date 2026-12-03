@@ -96,3 +96,24 @@ test("companies that learned the most come first", () => {
   });
   assert.deepEqual(s.thisPage.map(g => g.company), ["Meta", "Pinterest"]);
 });
+
+test("keeps the most specific product line: named > product # > an item", () => {
+  const s = summarize({
+    site: "shop.example", pageStart: 0,
+    requests: [req(1, [
+      leak("Google", "did", "You viewed an item ($229.00)"),
+      leak("Google", "did", "You viewed product #COR-1 ($229.00)"),
+      leak("Google", "did", "You viewed “Sheet Set” (Night Sky / Queen) ($229.00)"),
+      leak("Google", "did", "You added product #COR-1 to your cart"),
+    ])],
+  });
+  assert.deepEqual(s.thisPage[0].leaks.map(l => l.text),
+    ["You viewed “Sheet Set” (Night Sky / Queen) ($229.00)", "You added product #COR-1 to your cart"]);
+});
+
+test("earlier facts keep recipients not already shown on this page", () => {
+  const email = r => ({ ...leak("Other trackers", "identity", "Your email address, unscrambled"), recipients: [r] });
+  const s = summarize({ site: "shop.example", pageStart: 100, requests: [req(10, [email("shopify.com")]), req(150, [email("yotpo.com")])] });
+  assert.deepEqual(s.thisPage[0].leaks[0].recipients, ["yotpo.com"]);
+  assert.deepEqual(s.earlier[0].leaks[0].recipients, ["shopify.com"]);
+});

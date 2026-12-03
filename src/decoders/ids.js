@@ -3,31 +3,14 @@
 //
 // Shared IDs get readable names from the fields they were sent in (e.g. external_id -> customer ID).
 
-import { getBaseDomain } from "../vendor/privacybadger/basedomain.js";
 import { estimateMaxEntropy } from "../vendor/privacybadger/entropy.js";
-import mdfp from "../vendor/privacybadger/multiDomainFirstParties.js";
-import { sentValues } from "./common.js";
+import { SHA256, sentValues } from "./common.js";
+import { DECODED_COMPANIES, companyOf } from "./companies.js";
 
-const DECODED = new Set(["Meta", "Google", "TikTok", "Pinterest"]);
 const MIN_LENGTH = 12;
 const MIN_BITS = 50; // above 13-digit timestamps (~43 bits) and short product codes
 
 const tokenCache = new WeakMap();
-
-// Domains owned by the same company count as one (e.g. t.co and twitter.com -> x.com).
-const owner = new Map(mdfp.multiDomainFirstPartiesArray.flatMap(group => group.map(d => [d, group[0]])));
-
-// Readable names for hosting domains that say nothing on their own.
-const FRIENDLY = { "on.aws": "a server on Amazon's cloud (on.aws)" };
-
-function companyOf(record) {
-  if (DECODED.has(record.company)) {
-    return record.company;
-  }
-  const base = getBaseDomain(record.trackerHost);
-  const name = owner.get(base) || base;
-  return FRIENDLY[name] || name;
-}
 
 // IDs are long, random-looking, and contain digits (hashes, UUIDs, random numbers); words and CSS names don't.
 const looksLikeId = t => t.length >= MIN_LENGTH && (t.match(/\d/g) || []).length >= 2 &&
@@ -42,6 +25,8 @@ const ISO_DATE = /^\d{4}-\d\d-\d\dT/;
 const ACCOUNT_ID = /^(AW|G|GT|GTM|DC|UA)-[\w-]+$/;
 // Fields describing page elements (click trackers), not you.
 const PAGE_ELEMENT_FIELD = /(attributes|button|target|selector|xpath|class|element|nearestId|innerText)/i;
+// Product codes and SKUs describe what you looked at, not you (the decoders report products).
+const PRODUCT_FIELD = /(product|sku|item|content_?ids?|prodid|ecode|line_items)/i;
 const split = text => text.split(/[^A-Za-z0-9_-]+/);
 
 // For one request: ID-like pieces of what it sent ({ token, field, value }), and pieces of any
@@ -51,15 +36,16 @@ function idTokens(record) {
     return tokenCache.get(record);
   }
   const tokens = [];
-  const urlTokens = new Set(split(record.topUrl || ""));
+  const urlTokens = new Set(split(record.topUrl || "").map(t => t.toLowerCase()));
   for (const [field, value] of sentValues(record)) {
     if (value.length > 2000) {
       continue; // page content, not an identifier
     }
     for (const url of value.match(URL_IN_TEXT) || []) {
-      split(url).forEach(t => urlTokens.add(t));
+      split(url).forEach(t => urlTokens.add(t.toLowerCase()));
     }
-    if (!COMPACT.test(value) || ISO_DATE.test(value) || ACCOUNT_ID.test(value) || PAGE_ELEMENT_FIELD.test(field)) {
+    if (!COMPACT.test(value) || ISO_DATE.test(value) || ACCOUNT_ID.test(value) || PAGE_ELEMENT_FIELD.test(field) ||
+        PRODUCT_FIELD.test(field)) {
       continue;
     }
     for (const token of new Set([value, ...split(value)])) {
@@ -84,8 +70,10 @@ const ID_NAMES = [
   [/(gclid|gclaw|gcldc)/i, () => "Google's ID for your ad click"],
   [/(^|[._])(_ga|cid|client_id)$/i, () => "Google Analytics' ID for your browser"],
   [/tealium.*(vid|visitor)/i, site => `${site}'s visitor ID for you`],
+  [/(tracking_unique|_shopify_y|unique_token)/i, site => `${site}'s visitor ID for you (from Shopify)`],
+  [/(^|[._])(ecid|mcid|mid)$/i, () => "Adobe's ID for your browser"],
+  [/(appnxs|adnxs|xandr)/i, () => "AppNexus (Xandr)'s ID for your browser, used in ad auctions"],
 ];
-const SHA256 = /^[a-f0-9]{64}$/;
 
 function nameId(token, fieldNames, cookie, site) {
   const keys = [...fieldNames, cookie?.name || ""];
@@ -100,8 +88,15 @@ function nameId(token, fieldNames, cookie, site) {
   return label;
 }
 
+// One company on several domains with the same name (tpmn.io, tpmn.co.kr) counts once.
+function sameNameOnce(companies) {
+  const byName = new Map();
+  companies.forEach(c => byName.has(c.split(".")[0]) || byName.set(c.split(".")[0], c));
+  return [...byName.values()];
+}
+
 // The four decoded companies first, then the rest alphabetically.
-const byImportance = (a, b) => (DECODED.has(b) - DECODED.has(a)) || a.localeCompare(b);
+const byImportance = (a, b) => (DECODED_COMPANIES.has(b) - DECODED_COMPANIES.has(a)) || a.localeCompare(b);
 
 function cookieFor(token, siteCookies) {
   return siteCookies.find(c => c.value.length >= MIN_LENGTH && (c.value.includes(token) || token.includes(c.value)));
@@ -122,7 +117,7 @@ export function findLinks(requests, { site = "this site", siteCookies = [] } = {
     const company = companyOf(r);
     const page = (r.topUrl || "").split("#")[0];
     for (const { token, field, value } of idTokens(r).tokens) {
-      if (urlTokens.has(token)) {
+      if (urlTokens.has(token.toLowerCase())) {
         continue; // part of a web address, not an ID for you
       }
       if (!seen.has(token)) {
@@ -146,7 +141,7 @@ export function findLinks(requests, { site = "this site", siteCookies = [] } = {
   const ids = [];
   const events = { count: 0, companies: new Set(), fields: [] };
   for (const [token, byCompany] of seen) {
-    const companies = [...byCompany.keys()].sort(byImportance);
+    const companies = sameNameOnce([...byCompany.keys()]).sort(byImportance);
     const cookie = cookieFor(token, siteCookies);
     const fieldNames = [...byCompany.values()].flatMap(e => [...e.fields.keys()]);
     const fields = [...byCompany].flatMap(([c, e]) => [...e.fields].map(([k, v]) => [`${c}: ${k}`, v]));
@@ -163,7 +158,7 @@ export function findLinks(requests, { site = "this site", siteCookies = [] } = {
       events.count++;
       companies.forEach(c => events.companies.add(c));
       events.fields.push(...fields);
-    } else if (companies.length >= 2 || (cookie && !DECODED.has(companies[0]))) {
+    } else if (companies.length >= 2 || (cookie && !DECODED_COMPANIES.has(companies[0]))) {
       // Several companies, or an undecoded tracker reading the site's cookie
       // (the decoders already explain the four companies' own cookies).
       ids.push({ label: nameId(token, fieldNames, cookie, site), companies, certainty: "detected", fields });
@@ -176,5 +171,3 @@ export function findLinks(requests, { site = "this site", siteCookies = [] } = {
   };
 }
 
-// Company name for a request, as used in links (owners merged, friendly names).
-export { companyOf };

@@ -4,6 +4,7 @@ import { decodeGoogle } from "./google.js";
 import { decodeMeta } from "./meta.js";
 import { decodePinterest } from "./pinterest.js";
 import { decodeTikTok } from "./tiktok.js";
+import { decodePersonal } from "./personal.js";
 import { decodeUrls } from "./urls.js";
 
 const DECODERS = {
@@ -13,7 +14,7 @@ const DECODERS = {
   Pinterest: decodePinterest,
 };
 
-// Company decoder (if any), plus what the web addresses it received reveal.
+// Company decoder (if any), plus what the web addresses it received reveal, plus email addresses.
 export function decode(record) {
-  return [...(DECODERS[record.company]?.(record) ?? []), ...decodeUrls(record)];
+  return [...(DECODERS[record.company]?.(record) ?? []), ...decodeUrls(record), ...decodePersonal(record)];
 }

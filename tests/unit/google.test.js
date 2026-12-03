@@ -65,7 +65,7 @@ test("Google Analytics 4: add_to_cart with item, analytics IDs (documented forma
   assert.deepEqual(texts(leaks, "did"), ["You added “Pink Tee” ($24.00) to your cart"]);
   assert.deepEqual(texts(leaks, "identity"), [
     "Google Analytics' ID for your browser, saved in a cookie on this site",
-    "This store's account ID for you",
+    "This store's own ID for you",
   ]);
 });
 
@@ -73,7 +73,7 @@ test("search and purchase (documented format)", () => {
   assert.deepEqual(texts(decodeGoogle(tag("https://www.google-analytics.com/g/collect?en=search&ep.search_term=pink%20tee")), "did"),
     ["You searched for “pink tee”"]);
   assert.deepEqual(texts(decodeGoogle(tag("https://www.google-analytics.com/g/collect?en=purchase&epn.value=50&cu=EUR")), "did"),
-    ["You bought €50.00"]);
+    ["You bought an item (€50.00)"]);
 });
 
 test("enhanced conversions: hashed email; marker-only `em` is not a leak", () => {
@@ -82,4 +82,9 @@ test("enhanced conversions: hashed email; marker-only `em` is not a leak", () =>
   const marker = decodeGoogle(tag("https://www.google.com/pagead/1p-conversion/1/?en=page_view&em=tv.1"));
   assert.deepEqual(texts(marker, "identity"), []);
   assert.equal(marker.find(l => l.kind === "other"), undefined);
+});
+
+test("“Sign in with Google” checks whether you're logged in to Google", () => {
+  const leaks = decodeGoogle(tag("https://accounts.google.com/gsi/status?client_id=123.apps.googleusercontent.com&as=abc"));
+  assert.deepEqual(texts(leaks, "identity"), ["Whether you're signed in to a Google account (checked for “Sign in with Google”)"]);
 });

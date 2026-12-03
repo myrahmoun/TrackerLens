@@ -1,7 +1,7 @@
 // Turns a tab's recorded requests into what the popup shows. Pure: no browser APIs.
 
-import { companyOf, findLinks } from "../decoders/ids.js";
-import { OTHER_TRACKERS } from "../decoders/urls.js";
+import { OTHER_TRACKERS, companyOf } from "../decoders/companies.js";
+import { findLinks } from "../decoders/ids.js";
 
 const KIND_ORDER = ["did", "identity", "looking", "other"];
 
@@ -34,17 +34,32 @@ function mergeLeaks(entries) {
 
 // Different requests describe the same thing with different detail. Per company, drop the vaguer version:
 // - "Which page you're on: <address>" when a line naming the page title exists;
-// - "…a product…" when a specific line with the same start exists (e.g. "You viewed product #123").
+// - a product line when a more specific one with the same start exists:
+//   named (“Pink Tee”) > product #123 > an item / a product.
 const PAGE = "Which page you're on: ";
+const PRODUCT_DETAIL = [[/a product|an item/, 1], [/product #/, 2], [/“/, 3]];
+
+function productDetail(text) {
+  let best = null;
+  for (const [re, score] of PRODUCT_DETAIL) {
+    const m = text.match(re);
+    if (m && (!best || m.index < best.at || (m.index === best.at && score > best.score))) {
+      best = { at: m.index, score };
+    }
+  }
+  return best && { start: text.slice(0, best.at), score: best.score };
+}
 
 function tidy(leaks) {
   const vaguer = (l, others) => {
-    if (l.kind === "looking" && l.text.startsWith(PAGE) && !l.text.includes("“")) {
-      return others.some(o => o.text.startsWith(PAGE) && o.text.includes("“"));
+    if (l.kind === "looking" && l.text.startsWith(PAGE)) {
+      return !l.text.includes("“") && others.some(o => o.text.startsWith(PAGE) && o.text.includes("“"));
     }
-    const i = l.text.indexOf("a product");
-    return i >= 0 && others.some(o => o.kind === l.kind && !o.text.includes("a product") &&
-      o.text.startsWith(l.text.slice(0, i)));
+    const mine = l.kind === "did" && productDetail(l.text);
+    return Boolean(mine) && others.some((o) => {
+      const theirs = o.kind === "did" && productDetail(o.text);
+      return theirs && theirs.start === mine.start && theirs.score > mine.score;
+    });
   };
   return leaks.filter(l => !vaguer(l, leaks.filter(o => o !== l && o.company === l.company)));
 }
@@ -103,8 +118,16 @@ export function summarize(tab, { siteCookies = [] } = {}) {
     .filter(c => pageCompanies.has(c))
     .forEach(c => otherTrackers.add(c));
   const thisPage = tidy(mergeLeaks(current));
-  const shown = new Set(thisPage.map(keyOf));
-  const earlier = tidy(mergeLeaks(before)).filter(l => !shown.has(keyOf(l)));
+  const shown = new Map(thisPage.map(l => [keyOf(l), l]));
+  // Earlier facts already shown above are left out, except for recipients not listed above.
+  const earlier = tidy(mergeLeaks(before)).flatMap((l) => {
+    const above = shown.get(keyOf(l));
+    if (!above) {
+      return [l];
+    }
+    const rest = (l.recipients || []).filter(r => !(above.recipients || []).includes(r));
+    return rest.length ? [{ ...l, recipients: rest }] : [];
+  });
   return {
     site: tab.site,
     links,

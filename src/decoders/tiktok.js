@@ -21,7 +21,7 @@ const EVENTS = {
   ClickButton: () => "You clicked a button",
   EngagedSession: () => "That you were actively browsing (TikTok calls this an “engaged session”)",
 };
-const SILENT_EVENTS = /^(Pageview|PageView|LandingPageView|EnrichIpv6)$/;
+const SILENT_EVENTS = /^(Pageview|PageView|LandingPageView|EnrichIpv6|EnrichAM)$/; // Enrich*: identity top-ups
 
 // Only `properties.*` (what the store chose to send) can be "unexplained"; the rest is pixel plumbing.
 const TECHNICAL = /^(?!properties\.)/;
