@@ -1,5 +1,5 @@
 // Google decoder: Google Ads / gtag tags, Google Analytics 4, Floodlight, and cookie syncing.
-// Leak shape: see meta.js.
+// Leak shape: see index.js.
 
 import { SHA256, cleanText, describeProduct, leakCollector, money, readData, shortUrl } from "./common.js";
 

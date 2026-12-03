@@ -1,8 +1,8 @@
 // TikTok Pixel decoder: JSON bodies sent to analytics.tiktok.com/api/v2/pixel*.
-// Leak shape: see meta.js. JSON is flattened to dotted keys ("properties.content_name")
+// Leak shape: see index.js. JSON is flattened to dotted keys ("properties.content_name")
 // so the raw fields read the same as other trackers'.
 
-import { SHA256, cleanText, describeProduct, leakCollector, money, shortUrl } from "./common.js";
+import { SHA256, cleanText, describeProduct, flatten, leakCollector, money, shortUrl } from "./common.js";
 
 const EVENTS = {
   ViewContent: (p) => `You viewed ${p}`,
@@ -25,17 +25,6 @@ const SILENT_EVENTS = /^(Pageview|PageView|LandingPageView|EnrichIpv6|EnrichAM)$
 
 // Only `properties.*` (what the store chose to send) can be "unexplained"; the rest is pixel plumbing.
 const TECHNICAL = /^(?!properties\.)/;
-
-function flatten(value, prefix = "", out = new Map()) {
-  if (value && typeof value === "object") {
-    for (const [k, v] of Object.entries(value)) {
-      flatten(v, prefix ? `${prefix}.${k}` : k, out);
-    }
-  } else if (prefix) {
-    out.set(prefix, value === null || value === undefined ? "" : String(value));
-  }
-  return out;
-}
 
 function parseJson(text) {
   try {

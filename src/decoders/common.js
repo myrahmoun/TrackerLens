@@ -39,6 +39,18 @@ export function describeProduct({ names = [], ids = [], variants = [], price = "
   return what ? [what, cost && `(${cost})`].filter(Boolean).join(" ") : cost ? `an item (${cost})` : "";
 }
 
+// Nested JSON as dotted keys: {"a": {"b": 1}} -> "a.b" = "1". Empty values say nothing and are skipped.
+export function flatten(value, prefix = "", out = new Map()) {
+  if (value && typeof value === "object") {
+    for (const [k, v] of Object.entries(value)) {
+      flatten(v, prefix ? `${prefix}.${k}` : k, out);
+    }
+  } else if (prefix && value !== "" && value !== null && value !== undefined) {
+    out.set(prefix, String(value));
+  }
+  return out;
+}
+
 // URL parameters plus form-body fields as one Map. First value wins.
 export function readData(record) {
   const data = new Map();

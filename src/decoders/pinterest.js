@@ -1,8 +1,8 @@
 // Pinterest Tag decoder: ct.pinterest.com/v3/ and /user/ requests.
 // Several URL parameters hold JSON (ed = event data, ov = page, ad = address/screen, pd = identity);
-// they are flattened to dotted keys ("ed.line_items.0.product_name"). Leak shape: see meta.js.
+// they are flattened to dotted keys ("ed.line_items.0.product_name"). Leak shape: see index.js.
 
-import { SHA256, cleanText, describeProduct, leakCollector, money, shortUrl } from "./common.js";
+import { SHA256, cleanText, describeProduct, flatten, leakCollector, money, shortUrl } from "./common.js";
 
 const EVENTS = {
   addtocart: (p) => `You added ${p} to your cart`,
@@ -19,22 +19,12 @@ const SILENT_EVENTS = /^(init|pagevisit)$/;
 
 const TECHNICAL = /^(tid|cb|dep|event|stc|ed\.(event_id|currency|np|gtm_version)|pd\.(np|opt_out_type|gtm_version|aem_source\..*)|ad\.(if|mh|is_eu|is_restricted_region|unauthIdDataSource))$/;
 
-function flattenInto(data, value, prefix) {
-  if (value && typeof value === "object") {
-    for (const [k, v] of Object.entries(value)) {
-      flattenInto(data, v, `${prefix}.${k}`);
-    }
-  } else if (value !== "" && value !== null && value !== undefined) {
-    data.set(prefix, String(value));
-  }
-}
-
 function readPinterestData(record) {
   const data = new Map();
   for (const [k, v] of record.params) {
     if (/^[[{]/.test(v)) {
       try {
-        flattenInto(data, JSON.parse(v), k);
+        flatten(JSON.parse(v), k, data);
         continue;
       } catch { /* not JSON: keep as text */ }
     }

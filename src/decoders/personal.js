@@ -1,6 +1,6 @@
 // Personal-data detector: email addresses in anything a tracker received, for every tracker.
 // Wording matches the company decoders, so the same fact merges into one line. No browser APIs.
-// Leak shape: see meta.js.
+// Leak shape: see index.js.
 
 import { EMAIL, SHA256, sentValues } from "./common.js";
 import { reportTo } from "./companies.js";

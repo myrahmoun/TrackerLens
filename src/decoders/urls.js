@@ -1,6 +1,6 @@
 // URL decoder: what the web addresses a tracker received reveal (search terms, another company's
 // ad-click ID, campaign tags, email addresses). Works for any tracker. No browser APIs.
-// Leak shape: see meta.js. Leaks for undecoded trackers go to company "Other trackers",
+// Leak shape: see index.js. Leaks for undecoded trackers go to company "Other trackers",
 // with `recipients` naming who received them.
 
 import { EMAIL, cleanText, sentValues, shortUrl } from "./common.js";

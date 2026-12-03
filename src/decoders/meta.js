@@ -1,11 +1,4 @@
-// Meta Pixel decoder: turns a facebook.com/tr request into plain-language leaks.
-//
-// A leak is { company, kind, text, certainty, fields }:
-//   kind:      "did" (an action) | "looking" (which page) | "identity" (who you are) | "other"
-//   text:      plain-language sentence for general users
-//   certainty: "decoded" (we know what it means) | "detected" (an ID, meaning partly inferred)
-//              | "unrecognized" (fields we can't interpret)
-//   fields:    the raw [key, value] pairs behind it, for the technical view
+// Meta Pixel decoder: turns a facebook.com/tr request into plain-language leaks (shape: see index.js).
 
 import { SHA256, cleanText, describeProduct, leakCollector, money, readData, shortUrl } from "./common.js";
 
