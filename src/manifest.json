@@ -3,6 +3,10 @@
   "name": "Tracker Lens",
   "version": "0.1.0",
   "description": "Shows what websites tell tracking companies about you. Observes only; never blocks.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "tracker-lens@example.org",
@@ -28,6 +32,7 @@
   },
   "browser_action": {
     "default_title": "Tracker Lens",
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
   }
 }
