@@ -9,7 +9,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "tracker-lens@example.org",
+      "id": "{a6352d27-877e-46c0-871a-f80676be51fc}",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [

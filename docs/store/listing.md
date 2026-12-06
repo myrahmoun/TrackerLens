@@ -7,7 +7,7 @@ Fill in the `[…]` items before submitting. Upload icon: `docs/store/icon-128.p
 | Field | Value |
 |---|---|
 | Name | Tracker Lens |
-| Add-on ID | `[…]` (permanent; set in `src/manifest.json` too) |
+| Add-on ID | `{a6352d27-877e-46c0-871a-f80676be51fc}` (permanent; already in `src/manifest.json`) |
 | Version | 1.0.0 (set in `src/manifest.json`) |
 | Categories | Privacy & Security |
 | License | GPL-3.0-or-later |

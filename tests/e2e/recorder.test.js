@@ -15,7 +15,7 @@ import firefox from "selenium-webdriver/firefox.js";
 import webExtConfig from "../../web-ext-config.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const EXT_ID = "tracker-lens@example.org";
+const EXT_ID = "{a6352d27-877e-46c0-871a-f80676be51fc}";
 const EXT_UUID = "11111111-2222-3333-4444-555555555555";
 const HOSTS = ["shop.test", "other.test", "tracker.test", "www.facebook.com"];
 const FBP = "fb.1.1700000000000.987654321987654321";
