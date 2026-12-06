@@ -1,19 +1,22 @@
-// Turns a tab's recorded requests into what the popup shows. Pure: no browser APIs.
+// Turns a tab's recorded requests into what the popup shows.
 
-import { OTHER_TRACKERS, companyOf } from "../decoders/companies.js";
-import { findLinks } from "../decoders/ids.js";
+import { KNOWN_TRACKER, OTHER_TRACKERS, UNLISTED } from "./company-names.js";
+import { companyOf } from "./companies.js";
+import { KINDS } from "./leaks.js";
+import { findSharedIds } from "./shared-ids.js";
+import { otherDetailsText } from "./wording.js";
 
-const KIND_ORDER = ["did", "identity", "looking", "other"];
+const isFact = leak => leak.kind !== "other";
+const keyOf = l => `${l.company}|${l.kind}|${l.kind === "other" ? "" : l.text}`;
 
 // Merge identical leaks (same company + kind + text). All of a company's "other" leaks merge into one.
 function mergeLeaks(entries) {
   const byKey = new Map();
   for (const { leak, time } of entries) {
-    const key = leak.kind === "other" ? `${leak.company}|other` : `${leak.company}|${leak.kind}|${leak.text}`;
-    let merged = byKey.get(key);
+    let merged = byKey.get(keyOf(leak));
     if (!merged) {
       merged = { ...leak, count: 0, firstTime: time, fieldMap: new Map() };
-      byKey.set(key, merged);
+      byKey.set(keyOf(leak), merged);
     }
     merged.count++;
     if (leak.recipients) {
@@ -25,46 +28,22 @@ function mergeLeaks(entries) {
   }
   return [...byKey.values()].map(({ fieldMap, ...m }) => {
     const fields = [...fieldMap];
-    if (m.kind === "other") {
-      m.text = `${fields.length} other detail${fields.length > 1 ? "s" : ""} we can't interpret yet`;
-    }
-    return { ...m, fields };
+    return { ...m, fields, ...(m.kind === "other" && { text: otherDetailsText(fields.length) }) };
   });
 }
 
-// Different requests describe the same thing with different detail. Per company, drop the vaguer version:
-// - "Which page you're on: <address>" when a line naming the page title exists;
-// - a product line when a more specific one with the same start exists:
-//   named (“Pink Tee”) > product #123 > an item / a product.
-const PAGE = "Which page you're on: ";
-const PRODUCT_DETAIL = [[/a product|an item/, 1], [/product #/, 2], [/“/, 3]];
-
-function productDetail(text) {
-  let best = null;
-  for (const [re, score] of PRODUCT_DETAIL) {
-    const m = text.match(re);
-    if (m && (!best || m.index < best.at || (m.index === best.at && score > best.score))) {
-      best = { at: m.index, score };
-    }
-  }
-  return best && { start: text.slice(0, best.at), score: best.score };
-}
-
+// Different requests describe the same thing with different detail ("an item", "product #123",
+// "“Pink Tee”"; a page's address or its title). Per company and topic, keep only the most detailed.
 function tidy(leaks) {
-  const vaguer = (l, others) => {
-    if (l.kind === "looking" && l.text.startsWith(PAGE)) {
-      return !l.text.includes("“") && others.some(o => o.text.startsWith(PAGE) && o.text.includes("“"));
-    }
-    const mine = l.kind === "did" && productDetail(l.text);
-    return Boolean(mine) && others.some((o) => {
-      const theirs = o.kind === "did" && productDetail(o.text);
-      return theirs && theirs.start === mine.start && theirs.score > mine.score;
-    });
-  };
-  return leaks.filter(l => !vaguer(l, leaks.filter(o => o !== l && o.company === l.company)));
+  const best = new Map(); // company|topic -> highest detail
+  for (const l of leaks.filter(l => l.topic)) {
+    const key = `${l.company}|${l.topic}`;
+    best.set(key, Math.max(best.get(key) ?? 0, l.detail));
+  }
+  return leaks.filter(l => !l.topic || l.detail >= best.get(`${l.company}|${l.topic}`));
 }
 
-// [{ company, leaks: [...] }], companies that learned the most first; leaks ordered by kind, then time.
+// [{ company, leaks }]: companies that learned the most first, OTHER_TRACKERS last; leaks by kind, then time.
 function groupByCompany(leaks) {
   const groups = new Map();
   for (const leak of [...leaks].sort((a, b) => a.firstTime - b.firstTime)) {
@@ -73,54 +52,72 @@ function groupByCompany(leaks) {
     }
     groups.get(leak.company).push(leak);
   }
-  const facts = list => list.filter(l => l.kind !== "other").length;
+  const facts = list => list.filter(isFact).length;
   return [...groups]
     .map(([company, list]) => ({
       company,
-      leaks: list.sort((a, b) =>
-        KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.firstTime - b.firstTime),
+      leaks: list.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.firstTime - b.firstTime),
     }))
-    // Most informed first (stable: ties keep first-appearance order); undecoded trackers last.
+    // Stable sort: ties keep first-appearance order.
     .sort((a, b) => (a.company === OTHER_TRACKERS) - (b.company === OTHER_TRACKERS) || facts(b.leaks) - facts(a.leaks));
 }
 
-const keyOf = l => `${l.company}|${l.kind}|${l.kind === "other" ? "" : l.text}`;
+// Leaks with their request time, split into this page (since the address last changed) and earlier.
+function splitByPage(tab) {
+  const thisPage = [];
+  const earlier = [];
+  for (const r of tab.requests) {
+    for (const leak of r.leaks || []) {
+      (r.time >= tab.pageStart ? thisPage : earlier).push({ leak, time: r.time });
+    }
+  }
+  return { thisPage, earlier };
+}
+
+// Toolbar count: things learned about you on the current page. Cheaper than summarize().
+export function badgeCount(tab) {
+  return tab ? tidy(mergeLeaks(splitByPage(tab).thisPage)).filter(isFact).length : 0;
+}
+
+// Undecoded companies sent something about you on the current page (downloads don't count):
+// { trackers: known trackers, all: any of them }.
+function undecodedOnPage(tab) {
+  const trackers = new Set();
+  const all = new Set();
+  for (const r of tab.requests) {
+    if (r.time >= tab.pageStart && r.sendsData && (r.company === KNOWN_TRACKER || r.company === UNLISTED)) {
+      all.add(companyOf(r));
+      if (r.company === KNOWN_TRACKER) {
+        trackers.add(companyOf(r));
+      }
+    }
+  }
+  return { trackers, all };
+}
 
 /**
  * @param {{site: string, pageStart: number, requests: object[]}} tab  recorder state; requests carry `leaks`
  * @param {{siteCookies?: {name: string, value: string}[]}} options  the site's own cookies, to name ID sources
- * @returns {{site, links: {ids, events}, thisPage, earlier, otherTrackers, badgeCount}}
+ * @returns {{site, sharedIds: {ids, events}, thisPage, earlier, otherTrackers}}
  */
 export function summarize(tab, { siteCookies = [] } = {}) {
   if (!tab) {
-    return { site: null, links: { ids: [], events: null }, thisPage: [], earlier: [], otherTrackers: [], badgeCount: 0 };
+    return { site: null, sharedIds: { ids: [], events: null }, thisPage: [], earlier: [], otherTrackers: [] };
   }
-  const current = [];
-  const before = [];
-  const pageCompanies = new Set(); // undecoded companies contacted on this page
-  const otherTrackers = new Set();
-  for (const r of tab.requests) {
-    const onThisPage = r.time >= tab.pageStart;
-    for (const leak of r.leaks || []) {
-      (onThisPage ? current : before).push({ leak, time: r.time });
-    }
-    if (onThisPage && (r.company === "Known tracker" || r.company === "Other")) {
-      pageCompanies.add(companyOf(r));
-      if (r.company === "Known tracker") {
-        otherTrackers.add(companyOf(r));
-      }
-    }
-  }
+  const split = splitByPage(tab);
+  const thisPage = tidy(mergeLeaks(split.thisPage));
+
   // Shared IDs cover the whole visit; undecoded companies in them count as recipients if contacted on this page.
-  const links = findLinks(tab.requests, { site: tab.site, siteCookies });
-  [...links.ids, ...(links.events ? [links.events] : [])]
+  const sharedIds = findSharedIds(tab.requests, { site: tab.site, siteCookies });
+  const { trackers, all } = undecodedOnPage(tab);
+  [...sharedIds.ids, ...(sharedIds.events ? [sharedIds.events] : [])]
     .flatMap(l => l.companies)
-    .filter(c => pageCompanies.has(c))
-    .forEach(c => otherTrackers.add(c));
-  const thisPage = tidy(mergeLeaks(current));
-  const shown = new Map(thisPage.map(l => [keyOf(l), l]));
+    .filter(c => all.has(c))
+    .forEach(c => trackers.add(c));
+
   // Earlier facts already shown above are left out, except for recipients not listed above.
-  const earlier = tidy(mergeLeaks(before)).flatMap((l) => {
+  const shown = new Map(thisPage.map(l => [keyOf(l), l]));
+  const earlier = tidy(mergeLeaks(split.earlier)).flatMap((l) => {
     const above = shown.get(keyOf(l));
     if (!above) {
       return [l];
@@ -128,12 +125,12 @@ export function summarize(tab, { siteCookies = [] } = {}) {
     const rest = (l.recipients || []).filter(r => !(above.recipients || []).includes(r));
     return rest.length ? [{ ...l, recipients: rest }] : [];
   });
+
   return {
     site: tab.site,
-    links,
+    sharedIds,
     thisPage: groupByCompany(thisPage),
     earlier: groupByCompany(earlier),
-    otherTrackers: [...otherTrackers].sort(),
-    badgeCount: thisPage.filter(l => l.kind !== "other").length,
+    otherTrackers: [...trackers].sort(),
   };
 }

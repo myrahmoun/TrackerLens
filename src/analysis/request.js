@@ -1,42 +1,40 @@
-// Helpers shared by decoders.
+// Reading what a recorded request sent: URL, parameters, form and JSON bodies.
+
+import { estimateMaxEntropy } from "../vendor/privacybadger/entropy.js";
 
 export const SHA256 = /^[a-f0-9]{64}$/;
 export const EMAIL = /^[\w.%+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}$/i;
 
-// Collapse whitespace and cap length (scraped text can contain line breaks and leftovers).
-export function cleanText(text, max = 60) {
-  const t = (text || "").replace(/\s+/g, " ").trim();
-  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+// SHA-256 in hex or base64url: how trackers scramble personal data before sending it.
+export function isHashed(value) {
+  return SHA256.test(value) || /^[A-Za-z0-9_-]{43}=?$/.test(value);
 }
 
-export function shortUrl(url) {
+// IDs are long, random-looking, and contain digits (hashes, UUIDs, random numbers); words, CSS
+// names, version numbers and timestamps (13 digits, ~43 bits) aren't.
+export const MIN_ID_LENGTH = 12;
+const MIN_ID_BITS = 50;
+export const looksLikeId = t => t.length >= MIN_ID_LENGTH && (t.match(/\d/g) || []).length >= 2 &&
+  estimateMaxEntropy(t) >= MIN_ID_BITS;
+// "fb.1.1796.99:x" -> ["fb", "1", "1796", "99", "x"]
+export const idPieces = text => text.split(/[^A-Za-z0-9_-]+/);
+// Tag and account IDs (the store's, not yours), e.g. AW-1069567947, G-ABC123, GTM-XYZ.
+export const ACCOUNT_ID = /^(AW|G|GT|GTM|DC|UA)-[\w-]+$/;
+
+export function parseUrl(url) {
   try {
-    const u = new URL(url);
-    return u.hostname + u.pathname;
+    return new URL(url);
   } catch {
-    return url;
+    return null;
   }
 }
 
-export function money(value, currency = "USD") {
-  const n = Number(value);
-  if (value === undefined || value === null || value === "" || Number.isNaN(n)) {
-    return "";
-  }
+export function parseJson(text) {
   try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(n);
+    return JSON.parse(text);
   } catch {
-    return String(n);
+    return null;
   }
-}
-
-// "“Pink Tee” (Pink / M) ($24.00)", "product #123", "an item ($24.00)", or "" if nothing is known.
-// `variants` line up with `names` (size, color…). A zero price says nothing and is left out.
-export function describeProduct({ names = [], ids = [], variants = [], price = "" }) {
-  const named = names.map((n, i) => `“${cleanText(n)}”${variants[i] ? ` (${cleanText(variants[i], 40)})` : ""}`);
-  const what = named.length ? named.join(", ") : ids.length ? `product #${ids.join(", #")}` : "";
-  const cost = /^\D*0(\.0+)?$/.test(price) ? "" : price;
-  return what ? [what, cost && `(${cost})`].filter(Boolean).join(" ") : cost ? `an item (${cost})` : "";
 }
 
 // Nested JSON as dotted keys: {"a": {"b": 1}} -> "a.b" = "1". Empty values say nothing and are skipped.
@@ -69,50 +67,16 @@ export function readData(record) {
   return data;
 }
 
-// Collects leaks for one request and tracks which fields were explained.
-// `technical` matches field names that are plumbing, not information about you.
-export function leakCollector(company, data, technical) {
-  const used = new Set();
-  const leaks = [];
-  return {
-    add(kind, text, certainty, keys) {
-      const fields = keys.filter(k => data.has(k)).map(k => [k, data.get(k)]);
-      fields.forEach(([k]) => used.add(k));
-      leaks.push({ company, kind, text, certainty, fields });
-    },
-    // Mark fields as explained without showing them (e.g. an empty marker).
-    skip: (...keys) => keys.forEach(k => used.add(k)),
-    finish() {
-      const rest = [...data.keys()].filter(k => !used.has(k) && !technical.test(k));
-      if (rest.length) {
-        leaks.push({
-          company, kind: "other", certainty: "unrecognized",
-          text: `${rest.length} other detail${rest.length > 1 ? "s" : ""} we can't interpret yet`,
-          fields: rest.map(k => [k, data.get(k)]),
-        });
-      }
-      return leaks;
-    },
-  };
-}
-
 // Every [field, value] a request sent: URL parameters, form/JSON body, ;key=value path segments.
 // JSON inside a parameter or body is opened up ("ad" = {"loc": …} -> ["ad.loc", …]).
 export function sentValues(record) {
   const out = [];
   const add = (key, value) => {
-    if (typeof value === "string" && /^[[{]/.test(value)) {
-      try {
-        return walk(JSON.parse(value), key);
-      } catch { /* not JSON */ }
-    }
-    out.push([key, String(value)]);
-  };
-  const walk = (v, key) => {
-    if (v && typeof v === "object") {
-      Object.entries(v).forEach(([k, x]) => walk(x, key ? `${key}.${k}` : k));
-    } else if (v !== null && v !== undefined) {
-      out.push([key, String(v)]);
+    const json = /^[[{]/.test(value) && parseJson(value);
+    if (json && typeof json === "object") {
+      out.push(...flatten(json, key));
+    } else {
+      out.push([key, String(value)]);
     }
   };
   (record.params || []).forEach(([k, v]) => add(k, v));
@@ -130,4 +94,15 @@ export function sentValues(record) {
     add("body", body.value);
   }
   return out;
+}
+
+// Does the request carry anything about you? Yes if it has a body, cookies, or something the
+// decoders explained (record.leaks), or sends a web address, an email address or an ID-like value.
+// No for plain downloads: a file with at most settings such as ?v=3 or ?width=800.
+export function sendsData(record) {
+  if (record.body || record.cookies?.length || record.leaks?.length) {
+    return true;
+  }
+  return sentValues(record).some(([, v]) => /^https?:\/\//i.test(v) || EMAIL.test(v) ||
+    (!ACCOUNT_ID.test(v) && idPieces(v).some(looksLikeId)));
 }

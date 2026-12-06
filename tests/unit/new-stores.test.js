@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { decode } from "../../src/decoders/index.js";
+import { decode } from "../../src/analysis/decoders/index.js";
 
 const fx = JSON.parse(fs.readFileSync(new URL("../fixtures/new-stores.json", import.meta.url)));
 const texts = (leaks, kind) => leaks.filter(l => l.kind === kind).map(l => l.text);

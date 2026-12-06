@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { decodeMeta } from "../../src/decoders/meta.js";
+import { decodeMeta } from "../../src/analysis/decoders/meta.js";
 
 // Real requests captured on gap.com (IDs replaced with fakes).
 const gap = JSON.parse(fs.readFileSync(new URL("../fixtures/meta-gap.json", import.meta.url)));

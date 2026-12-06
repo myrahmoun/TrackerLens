@@ -1,8 +1,14 @@
-import { setData } from "../decoders/companies.js";
-import { clearTab, getChanges, getTabState, getTabSummary, onChange, start } from "./recorder.js";
-import { summarize } from "./summary.js";
+// Background entry point: starts recording, loads tracker data, and answers the extension's pages.
 
-async function loadData() {
+import { setData } from "../analysis/companies.js";
+import { summarize } from "../analysis/summary.js";
+import { startBadge } from "./badge.js";
+import { startRecording } from "./recorder.js";
+import { clearTab, getChanges, getTab, getTabInfo } from "./tabs.js";
+
+const isWebPage = url => /^https?:/.test(url || "");
+
+async function loadTrackerData() {
   const get = path => fetch(browser.runtime.getURL(path)).then(r => r.json());
   const [trackers, cnames] = await Promise.all([
     get("vendor/privacybadger/known_trackers.json"),
@@ -11,38 +17,11 @@ async function loadData() {
   setData({ trackers, cnames });
 }
 
-// Register listeners first so no early requests are missed; data fills in a moment later.
-start();
-loadData();
-
-browser.runtime.onMessage.addListener(async (msg, sender) => {
-  // Only our own extension pages may read recorded data.
-  if (sender.id !== browser.runtime.id || !sender.url?.startsWith(browser.runtime.getURL(""))) {
-    return undefined;
-  }
-  switch (msg.type) {
-  case "listTabs": {
-    const open = await browser.tabs.query({});
-    return open
-      .filter(t => /^https?:/.test(t.url || ""))
-      .map(t => ({ tabId: t.id, title: t.title, url: t.url, ...getTabSummary(t.id) }));
-  }
-  case "getChanges":
-    return getChanges(msg.tabId, msg.sinceVersion);
-  case "getSummary":
-    return summarize(getTabState(msg.tabId), { siteCookies: await siteCookies(msg.tabId) });
-  case "clearTab":
-    clearTab(msg.tabId);
-    return true;
-  }
-  return undefined;
-});
-
 // The site's own (first-party) cookies, so shared IDs can be traced to the cookie they came from.
 async function siteCookies(tabId) {
   try {
     const { url } = await browser.tabs.get(tabId);
-    if (!/^https?:/.test(url)) {
+    if (!isWebPage(url)) {
       return [];
     }
     const cookies = await browser.cookies.getAll({ url, firstPartyDomain: null });
@@ -52,18 +31,33 @@ async function siteCookies(tabId) {
   }
 }
 
-// Toolbar badge: number of things learned about you on the current page. Updates are batched per tab.
-const BADGE_DELAY_MS = 300;
-const pendingBadges = new Map();
-browser.browserAction.setBadgeBackgroundColor({ color: "#b3261e" });
+const HANDLERS = {
+  // Inspector: open web pages and how much was recorded on each.
+  async listTabs() {
+    const open = await browser.tabs.query({});
+    return open.filter(t => isWebPage(t.url))
+      .map(t => ({ tabId: t.id, title: t.title, url: t.url, ...getTabInfo(t.id) }));
+  },
+  // Inspector: records changed since the last call.
+  getChanges: ({ tabId, sinceVersion }) => getChanges(tabId, sinceVersion),
+  // Popup
+  getSummary: async ({ tabId }) => summarize(getTab(tabId), { siteCookies: await siteCookies(tabId) }),
+  clearTab({ tabId }) {
+    clearTab(tabId);
+    return true;
+  },
+};
 
-onChange((tabId) => {
-  if (pendingBadges.has(tabId)) {
-    return;
+function onMessage(msg, sender) {
+  // Only our own extension pages may read recorded data.
+  if (sender.id !== browser.runtime.id || !sender.url?.startsWith(browser.runtime.getURL(""))) {
+    return undefined;
   }
-  pendingBadges.set(tabId, setTimeout(() => {
-    pendingBadges.delete(tabId);
-    const count = summarize(getTabState(tabId)).badgeCount;
-    browser.browserAction.setBadgeText({ tabId, text: count ? String(count) : "" }).catch(() => {}); // tab may be gone
-  }, BADGE_DELAY_MS));
-});
+  return Object.hasOwn(HANDLERS, msg.type) ? Promise.resolve(HANDLERS[msg.type](msg)) : undefined;
+}
+
+// Listen first so no early requests are missed; tracker data fills in a moment later.
+startRecording();
+startBadge();
+loadTrackerData();
+browser.runtime.onMessage.addListener(onMessage);

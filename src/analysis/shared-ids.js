@@ -1,33 +1,23 @@
-// ID detector: finds the same identifier sent to more than one company, and IDs taken from the
-// site's own cookies. No browser APIs.
+// Shared-ID detector: finds the same identifier sent to more than one company, and IDs taken from
+// the site's own cookies.
 //
 // Shared IDs get readable names from the fields they were sent in (e.g. external_id -> customer ID).
 
-import { estimateMaxEntropy } from "../vendor/privacybadger/entropy.js";
-import { SHA256, sentValues } from "./common.js";
-import { DECODED_COMPANIES, companyOf } from "./companies.js";
-
-const MIN_LENGTH = 12;
-const MIN_BITS = 50; // above 13-digit timestamps (~43 bits) and short product codes
+import { isDecoded } from "./company-names.js";
+import { companyOf } from "./companies.js";
+import { ACCOUNT_ID, MIN_ID_LENGTH, SHA256, idPieces, looksLikeId, sentValues } from "./request.js";
 
 const tokenCache = new WeakMap();
-
-// IDs are long, random-looking, and contain digits (hashes, UUIDs, random numbers); words and CSS names don't.
-const looksLikeId = t => t.length >= MIN_LENGTH && (t.match(/\d/g) || []).length >= 2 &&
-  estimateMaxEntropy(t) >= MIN_BITS;
 
 // Web addresses and page paths ("/browse/x?id=1") describe pages, not you.
 const URL_IN_TEXT = /(https?:\/\/|(^|[\s"'=])\/)[^\s"'<>]+/g;
 // A compact value such as "fb.1.1796060785510.1199266936": no spaces, markup or JSON.
 const COMPACT = /^[\w.:|~-]{1,200}$/;
 const ISO_DATE = /^\d{4}-\d\d-\d\dT/;
-// Tag and account IDs (the store's, not yours), e.g. AW-1069567947, G-ABC123, GTM-XYZ.
-const ACCOUNT_ID = /^(AW|G|GT|GTM|DC|UA)-[\w-]+$/;
 // Fields describing page elements (click trackers), not you.
 const PAGE_ELEMENT_FIELD = /(attributes|button|target|selector|xpath|class|element|nearestId|innerText)/i;
 // Product codes and SKUs describe what you looked at, not you (the decoders report products).
 const PRODUCT_FIELD = /(product|sku|item|content_?ids?|prodid|ecode|line_items)/i;
-const split = text => text.split(/[^A-Za-z0-9_-]+/);
 
 // For one request: ID-like pieces of what it sent ({ token, field, value }), and pieces of any
 // web address inside it (those describe a page, not you). Cached per record.
@@ -36,19 +26,19 @@ function idTokens(record) {
     return tokenCache.get(record);
   }
   const tokens = [];
-  const urlTokens = new Set(split(record.topUrl || "").map(t => t.toLowerCase()));
+  const urlTokens = new Set(idPieces(record.topUrl || "").map(t => t.toLowerCase()));
   for (const [field, value] of sentValues(record)) {
     if (value.length > 2000) {
       continue; // page content, not an identifier
     }
     for (const url of value.match(URL_IN_TEXT) || []) {
-      split(url).forEach(t => urlTokens.add(t.toLowerCase()));
+      idPieces(url).forEach(t => urlTokens.add(t.toLowerCase()));
     }
     if (!COMPACT.test(value) || ISO_DATE.test(value) || ACCOUNT_ID.test(value) || PAGE_ELEMENT_FIELD.test(field) ||
         PRODUCT_FIELD.test(field)) {
       continue;
     }
-    for (const token of new Set([value, ...split(value)])) {
+    for (const token of new Set([value, ...idPieces(value)])) {
       if (looksLikeId(token)) {
         tokens.push({ token, field, value });
       }
@@ -96,10 +86,10 @@ function sameNameOnce(companies) {
 }
 
 // The four decoded companies first, then the rest alphabetically.
-const byImportance = (a, b) => (DECODED_COMPANIES.has(b) - DECODED_COMPANIES.has(a)) || a.localeCompare(b);
+const byImportance = (a, b) => (isDecoded(b) - isDecoded(a)) || a.localeCompare(b);
 
 function cookieFor(token, siteCookies) {
-  return siteCookies.find(c => c.value.length >= MIN_LENGTH && (c.value.includes(token) || token.includes(c.value)));
+  return siteCookies.find(c => c.value.length >= MIN_ID_LENGTH && (c.value.includes(token) || token.includes(c.value)));
 }
 
 /**
@@ -108,7 +98,7 @@ function cookieFor(token, siteCookies) {
  * @param {{site?: string, siteCookies?: {name: string, value: string}[]}} options
  * @returns {{ids: {label, companies, certainty, fields}[], events: {count, companies, fields} | null}}
  */
-export function findLinks(requests, { site = "this site", siteCookies = [] } = {}) {
+export function findSharedIds(requests, { site = "this site", siteCookies = [] } = {}) {
   // token -> Map(company -> { fields: Map(field -> value), pages: Set })
   const seen = new Map();
   const urlTokens = new Set();
@@ -158,7 +148,7 @@ export function findLinks(requests, { site = "this site", siteCookies = [] } = {
       events.count++;
       companies.forEach(c => events.companies.add(c));
       events.fields.push(...fields);
-    } else if (companies.length >= 2 || (cookie && !DECODED_COMPANIES.has(companies[0]))) {
+    } else if (companies.length >= 2 || (cookie && !isDecoded(companies[0]))) {
       // Several companies, or an undecoded tracker reading the site's cookie
       // (the decoders already explain the four companies' own cookies).
       ids.push({ label: nameId(token, fieldNames, cookie, site), companies, certainty: "detected", fields });

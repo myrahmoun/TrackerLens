@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { decodePinterest } from "../../src/decoders/pinterest.js";
+import { decodePinterest } from "../../src/analysis/decoders/pinterest.js";
 
 // Real requests captured on gap.com (IDs replaced with FAKE_*).
 const gap = JSON.parse(fs.readFileSync(new URL("../fixtures/pinterest-gap.json", import.meta.url)));

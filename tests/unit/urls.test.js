@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { decodeUrls } from "../../src/decoders/urls.js";
+import { decodeUrls } from "../../src/analysis/decoders/urls.js";
 
 const pinterestGap = JSON.parse(fs.readFileSync(new URL("../fixtures/pinterest-gap.json", import.meta.url)));
 

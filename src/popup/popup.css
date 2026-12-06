@@ -1,33 +1,18 @@
-:root {
-  --bg: #ffffff; --card: #f6f6f8; --fg: #1d1d1f; --muted: #6e6e73; --line: #e3e3e6; --accent: #b3261e;
-  --meta: #1877f2; --google: #188038; --tiktok: #c2185b; --pinterest: #bd081c;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1c1e; --card: #2c2c2e; --fg: #f2f2f7; --muted: #98989d; --line: #3a3a3c; --accent: #ff6b5e;
-    --meta: #5b9dff; --google: #5bb974; --tiktok: #f06292; --pinterest: #ff5a6e;
-  }
-}
 * { box-sizing: border-box; }
-body { margin: 0; width: 380px; max-height: 580px; background: var(--bg); color: var(--fg);
-  font: 13px/1.45 system-ui, sans-serif; }
+body { width: 380px; max-height: 580px; }
 header { padding: 14px 16px 8px; }
 h1 { margin: 2px 0 0; font-size: 16px; line-height: 1.3; }
 main { padding: 0 12px 8px; }
-.muted { color: var(--muted); }
-.empty { padding: 12px 4px; }
 
 .company { background: var(--card); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
 .company h2 { margin: 0 0 4px; font-size: 14px; display: flex; justify-content: space-between; align-items: baseline; }
 .company h2 .muted { font-size: 12px; font-weight: normal; }
-.c-Meta { color: var(--meta); } .c-Google { color: var(--google); }
-.c-TikTok { color: var(--tiktok); } .c-Pinterest { color: var(--pinterest); }
 .company h3 { margin: 8px 0 2px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .company ul { margin: 0; padding-left: 18px; }
 .company li { margin: 3px 0; overflow-wrap: anywhere; }
 .company li.other { color: var(--muted); }
-.company .to { color: var(--muted); font-size: 12px; }
-.c-Other-trackers { color: var(--muted); }
+.to { color: var(--muted); }
+.company .to { font-size: 12px; }
 
 .tech { margin: 4px 0 6px; font-size: 11px; color: var(--muted); }
 .tech table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 2px; }
@@ -48,7 +33,6 @@ header summary { font-weight: normal; color: var(--muted); }
 .shared > p { margin: 2px 0 6px; font-size: 12px; }
 .shared ul { margin: 0; padding-left: 18px; }
 .shared li { margin: 6px 0; overflow-wrap: anywhere; }
-.shared .to { color: var(--muted); }
 .shared details { margin: 8px 0 4px; font-size: 12px; }
 .shared summary { font-weight: normal; color: var(--muted); }
 

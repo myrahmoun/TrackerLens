@@ -1,5 +1,8 @@
 // Popup: what websites told tracking companies about you, in plain language.
-// All page-derived data is inserted with textContent, never as HTML.
+
+import { OTHER_TRACKERS } from "../analysis/company-names.js";
+import { plural } from "../analysis/wording.js";
+import { $, companyClass, el } from "../ui/dom.js";
 
 const REFRESH_MS = 1000;
 const KIND_TITLES = {
@@ -14,88 +17,68 @@ const CERTAINTY = {
   unrecognized: "Unrecognized: sent to the company, meaning unknown",
 };
 
-const $ = id => document.getElementById(id);
-let tabId = null;
-let lastJson = "";
-
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children.filter(c => c !== null && c !== undefined && c !== false));
-  return node;
-}
+const factCount = leaks => leaks.filter(l => l.kind !== "other").length;
+const cardId = company => `card-${companyClass(company)}`;
 
 function short(text, max = 200) {
   const t = String(text);
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 }
 
-function plural(n, word) {
-  if (n === 1) {
-    return `${n} ${word}`;
-  }
-  return `${n} ${word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`}`;
-}
-
+// Shown with "Show technical details": certainty, send count and the raw fields.
 function techView(leak) {
   return el("div", { className: "tech" },
     `${CERTAINTY[leak.certainty] || leak.certainty}.${leak.count ? ` Sent ${plural(leak.count, "time")}.` : ""}`,
-    leak.fields.length ? el("table", {}, ...leak.fields.map(([k, v]) =>
-      el("tr", {}, el("td", { textContent: k }), el("td", { textContent: short(v), title: String(v) })))) : null);
+    leak.fields.length > 0 && el("table", {}, ...leak.fields.map(([k, v]) =>
+      el("tr", {}, el("td", { textContent: k }), el("td", { textContent: short(v), title: String(v) })))));
 }
 
-// For the "Other trackers" card: who received each fact.
-function recipientsLine(leak) {
-  if (!leak.recipients) {
-    return null;
-  }
-  const shown = leak.recipients.slice(0, 5);
-  const more = leak.recipients.length - shown.length;
-  return el("div", { className: "to", textContent: `→ ${shown.join(", ")}${more ? ` and ${more} more` : ""}` });
+// "→ a.com, b.com and 3 more": who received a fact or a shared ID.
+function recipientsLine(recipients, max = 5) {
+  const more = recipients.length - max;
+  return el("div", { className: "to", textContent: `→ ${recipients.slice(0, max).join(", ")}${more > 0 ? ` and ${more} more` : ""}` });
 }
 
-function companyCard(group) {
-  const facts = group.leaks.filter(l => l.kind !== "other").length;
-  const card = el("article", { className: "company", id: `card-${group.company.replace(" ", "-")}` },
+function companyCard({ company, leaks }) {
+  const facts = factCount(leaks);
+  const card = el("article", { className: "company", id: cardId(company) },
     el("h2", {},
-      el("span", { className: `c-${group.company.replace(" ", "-")}`, textContent: group.company }),
+      el("span", { className: companyClass(company), textContent: company }),
       el("span", { className: "muted", textContent: facts ? `learned ${plural(facts, "thing")}` : "" })));
-  for (const kind of Object.keys(KIND_TITLES)) {
-    const leaks = group.leaks.filter(l => l.kind === kind);
-    if (leaks.length) {
-      card.append(el("h3", { textContent: KIND_TITLES[kind] }),
-        el("ul", {}, ...leaks.map(l => el("li", { className: kind }, l.text, recipientsLine(l), techView(l)))));
+  for (const [kind, title] of Object.entries(KIND_TITLES)) {
+    const ofKind = leaks.filter(l => l.kind === kind);
+    if (ofKind.length) {
+      card.append(el("h3", { textContent: title }), el("ul", {}, ...ofKind.map(l =>
+        el("li", { className: kind }, l.text, l.recipients && recipientsLine(l.recipients), techView(l)))));
     }
   }
   return card;
 }
 
 // 1. Who got information about you on this page: decoded companies (jump to their card), then the rest.
-function renderRecipients(s) {
-  const any = s.thisPage.length || s.otherTrackers.length;
-  $("headline").textContent = !s.site ? "Open a website to see what it shares about you." :
-    any ? "These companies got information about you on this page" : "Nothing sent to trackers on this page yet";
-  $("recipients").replaceChildren(...s.thisPage.filter(g => g.company !== "Other trackers").map((g) => {
-    const facts = g.leaks.filter(l => l.kind !== "other").length;
+function renderRecipients({ site, thisPage, otherTrackers }) {
+  $("headline").textContent = !site ? "Open a website to see what it shares about you." :
+    thisPage.length || otherTrackers.length ? "These companies got information about you on this page" :
+      "Nothing sent to trackers on this page yet";
+  $("recipients").replaceChildren(...thisPage.filter(g => g.company !== OTHER_TRACKERS).map((g) => {
+    const facts = factCount(g.leaks);
     const chip = el("button", { type: "button", className: "chip" },
-      el("span", { className: `c-${g.company}`, textContent: g.company }),
-      facts ? el("span", { className: "muted", textContent: ` · ${plural(facts, "thing")}` }) : null);
-    chip.addEventListener("click", () => $(`card-${g.company}`)?.scrollIntoView({ behavior: "smooth" }));
+      el("span", { className: companyClass(g.company), textContent: g.company }),
+      facts > 0 && el("span", { className: "muted", textContent: ` · ${plural(facts, "thing")}` }));
+    chip.addEventListener("click", () => $(cardId(g.company))?.scrollIntoView({ behavior: "smooth" }));
     return chip;
   }));
-  $("others").hidden = !s.otherTrackers.length;
-  const preview = s.otherTrackers.slice(0, 3).join(", ");
-  $("others-summary").textContent = `+ ${plural(s.otherTrackers.length, "other tracker")}` +
-    ` (${preview}${s.otherTrackers.length > 3 ? ", …" : ""})`;
-  $("others-list").textContent = `${s.otherTrackers.join(", ")}. We can't decode what these receive yet.`;
+  $("others").hidden = !otherTrackers.length;
+  $("others-summary").textContent = `+ ${plural(otherTrackers.length, "other tracker")}` +
+    ` (${otherTrackers.slice(0, 3).join(", ")}${otherTrackers.length > 3 ? ", …" : ""})`;
+  $("others-list").textContent = `${otherTrackers.join(", ")}. We can't decode what these receive yet.`;
 }
 
 // 2. IDs shared between companies, named by what they are; per-event codes tucked away below.
 function renderShared({ ids, events }) {
   $("shared").hidden = !ids.length && !events;
-  $("shared-list").replaceChildren(...ids.map(l => el("li", {},
-    el("strong", { textContent: l.label }),
-    el("div", { className: "to", textContent: `→ ${l.companies.join(", ")}` }),
-    techView(l))));
+  $("shared-list").replaceChildren(...ids.map(id =>
+    el("li", {}, el("strong", { textContent: id.label }), recipientsLine(id.companies, Infinity), techView(id))));
   $("events").hidden = !events;
   if (events) {
     $("events-summary").textContent =
@@ -107,14 +90,18 @@ function renderShared({ ids, events }) {
   }
 }
 
-function render(s) {
-  $("site").textContent = s.site || "";
-  renderRecipients(s);
-  renderShared(s.links);
-  $("this-page").replaceChildren(...s.thisPage.map(companyCard));
-  $("earlier").hidden = !s.earlier.length;
-  $("earlier-list").replaceChildren(...s.earlier.map(companyCard));
+// 3. A card per company for this page, and for earlier pages on the site.
+function render(summary) {
+  $("site").textContent = summary.site || "";
+  renderRecipients(summary);
+  renderShared(summary.sharedIds);
+  $("this-page").replaceChildren(...summary.thisPage.map(companyCard));
+  $("earlier").hidden = !summary.earlier.length;
+  $("earlier-list").replaceChildren(...summary.earlier.map(companyCard));
 }
+
+let tabId = null;
+let lastJson = "";
 
 async function refresh() {
   const summary = await browser.runtime.sendMessage({ type: "getSummary", tabId });
@@ -125,26 +112,29 @@ async function refresh() {
   }
 }
 
-// Technical view preference (per browser; fine if storage is unavailable).
-const technical = $("technical");
-try {
-  technical.checked = localStorage.getItem("technical") === "1";
-} catch { /* ignore */ }
-document.body.classList.toggle("technical", technical.checked);
-technical.addEventListener("change", () => {
-  document.body.classList.toggle("technical", technical.checked);
+// Technical view preference, remembered in this browser (fine if storage is unavailable).
+function setUpTechnicalToggle() {
+  const toggle = $("technical");
   try {
-    localStorage.setItem("technical", technical.checked ? "1" : "0");
+    toggle.checked = localStorage.getItem("technical") === "1";
   } catch { /* ignore */ }
-});
+  document.body.classList.toggle("technical", toggle.checked);
+  toggle.addEventListener("change", () => {
+    document.body.classList.toggle("technical", toggle.checked);
+    try {
+      localStorage.setItem("technical", toggle.checked ? "1" : "0");
+    } catch { /* ignore */ }
+  });
+}
 
+setUpTechnicalToggle();
 $("inspector").addEventListener("click", () => {
   browser.tabs.create({ url: browser.runtime.getURL(`inspector/inspector.html?tab=${tabId}`) });
   window.close();
 });
 
 // ?tab= lets tests open the popup for a specific tab.
-const param = Number(new URLSearchParams(location.search).get("tab"));
-tabId = param || (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;
+tabId = Number(new URLSearchParams(location.search).get("tab")) ||
+  (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;
 await refresh();
 setInterval(refresh, REFRESH_MS);

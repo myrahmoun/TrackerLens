@@ -1,14 +1,19 @@
 // Pinterest Tag decoder: ct.pinterest.com/v3/ and /user/ requests.
 // Several URL parameters hold JSON (ed = event data, ov = page, ad = address/screen, pd = identity);
-// they are flattened to dotted keys ("ed.line_items.0.product_name"). Leak shape: see index.js.
+// they are flattened to dotted keys ("ed.line_items.0.product_name").
 
-import { SHA256, cleanText, describeProduct, flatten, leakCollector, money, shortUrl } from "./common.js";
+import { leakCollector } from "../leaks.js";
+import { flatten, parseJson, parseUrl } from "../request.js";
+import { browserIdText, describeEvent, describeProduct, money, describePage, personalText, referrerText, searchText }
+  from "../wording.js";
+
+const COMPANY = "Pinterest";
 
 const EVENTS = {
-  addtocart: (p) => `You added ${p} to your cart`,
-  viewcontent: (p) => `You viewed ${p}`,
-  checkout: (p) => `You bought ${p}`,
-  search: (p, d) => `You searched for “${cleanText(d.get("ed.search_query")) || "something"}”`,
+  addtocart: p => `You added ${p} to your cart`,
+  viewcontent: p => `You viewed ${p}`,
+  checkout: p => `You bought ${p}`,
+  search: (p, d) => searchText(d.get("ed.search_query")),
   signup: () => "You signed up",
   lead: () => "You submitted a form, such as a sign-up",
   viewcategory: () => "You browsed a product category",
@@ -22,13 +27,10 @@ const TECHNICAL = /^(tid|cb|dep|event|stc|ed\.(event_id|currency|np|gtm_version)
 function readPinterestData(record) {
   const data = new Map();
   for (const [k, v] of record.params) {
-    if (/^[[{]/.test(v)) {
-      try {
-        flatten(JSON.parse(v), k, data);
-        continue;
-      } catch { /* not JSON: keep as text */ }
-    }
-    if (v !== "" && !data.has(k)) {
+    const json = /^[[{]/.test(v) && parseJson(v);
+    if (json && typeof json === "object") {
+      flatten(json, k, data);
+    } else if (v !== "" && !data.has(k)) {
       data.set(k, v);
     }
   }
@@ -48,53 +50,39 @@ function product(data) {
 }
 
 export function decodePinterest(record) {
-  let u;
-  try {
-    u = new URL(record.url);
-  } catch {
-    return [];
-  }
-  if (!/^\/(v3|user)\/?$/.test(u.pathname)) {
+  if (!/^\/(v3|user)\/?$/.test(parseUrl(record.url)?.pathname)) {
     return []; // scripts and the tag's helper frame
   }
   const data = readPinterestData(record);
-  const leaks = leakCollector("Pinterest", data, TECHNICAL);
+  const leaks = leakCollector(COMPANY, data, TECHNICAL);
   const edKeys = [...data.keys()].filter(k => k.startsWith("ed."));
 
   // What you did
-  const ev = (data.get("event") || "").toLowerCase();
+  const event = data.get("event") || "";
+  const ev = event.toLowerCase();
   const p = product(data);
-  if (ev === "pagevisit" && p) {
-    leaks.add("did", `You viewed ${p}`, "decoded", ["event", ...edKeys]);
-  } else if (ev && !SILENT_EVENTS.test(ev)) {
-    const describe = EVENTS[ev];
-    leaks.add("did",
-      describe ? describe(p || "a product", data) : `You did “${data.get("event")}”${p ? `: ${p}` : ""}`,
-      describe ? "decoded" : "detected", ["event", ...edKeys]);
+  if ((ev && !SILENT_EVENTS.test(ev)) || (ev === "pagevisit" && p.text)) {
+    // A page visit that names a product is a product view.
+    const name = ev === "pagevisit" ? "viewcontent" : ev;
+    const { text, certainty, ...about } = describeEvent(EVENTS, name, p, data, { shownName: event });
+    leaks.add("did", text, certainty, ["event", ...edKeys], about);
   }
 
   // What you're looking at
-  if (data.has("ad.loc")) {
-    const title = data.get("ov.page_name");
-    leaks.add("looking", `Which page you're on: ${title ? `“${cleanText(title, 80)}”` : shortUrl(data.get("ad.loc"))}`,
-      "decoded", ["ad.loc", "ov.page_name", "ov.page_category"]);
-  } else if (data.has("ov.page_name")) {
-    leaks.add("looking", `Which page you're on: “${cleanText(data.get("ov.page_name"), 80)}”`, "decoded",
-      ["ov.page_name", "ov.page_category"]);
+  if (data.has("ad.loc") || data.has("ov.page_name")) {
+    const page = describePage(data.get("ad.loc"), data.get("ov.page_name"));
+    leaks.add("looking", page.text, "decoded", ["ad.loc", "ov.page_name", "ov.page_category"], page);
   }
   if (data.has("ad.ref")) {
-    leaks.add("looking", `The page you came from: ${shortUrl(data.get("ad.ref"))}`, "decoded", ["ad.ref"]);
+    leaks.add("looking", referrerText(data.get("ad.ref")), "decoded", ["ad.ref"]);
   }
 
   // Who you are
   if (data.has("pd.pin_unauth")) {
-    leaks.add("identity", "Pinterest's ID for your browser, saved in a cookie on this site so it recognizes you next time",
-      "detected", ["pd.pin_unauth"]);
+    leaks.add("identity", browserIdText(COMPANY), "detected", ["pd.pin_unauth"]);
   }
   if (data.has("pd.em")) {
-    leaks.add("identity", SHA256.test(data.get("pd.em")) ?
-      "Your email address, scrambled (hashed). Pinterest can still match it to your account." :
-      "Your email address, unscrambled", "decoded", ["pd.em"]);
+    leaks.add("identity", personalText("email address", data.get("pd.em"), COMPANY), "decoded", ["pd.em"]);
   }
   const externalIds = [...data.keys()].filter(k => /^pd\.external_id(\.\d+)?$/.test(k));
   if (externalIds.length) {

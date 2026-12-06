@@ -7,6 +7,7 @@
     "start": "web-ext run",
     "lint": "web-ext lint",
     "build": "web-ext build --overwrite-dest",
+    "build:trackers": "node scripts/build-known-trackers.mjs",
     "test": "node --test tests/unit/",
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/"
   },

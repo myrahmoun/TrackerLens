@@ -1,26 +1,22 @@
 // Inspector: live view of everything the recorder captured for one tab.
-// All page-derived data is inserted with textContent, never as HTML.
 
-const COMPANIES = ["Meta", "Google", "TikTok", "Pinterest", "Known tracker", "Other"];
+import { DECODED_COMPANIES, KNOWN_TRACKER, UNLISTED } from "../analysis/company-names.js";
+import { $, companyClass, el } from "../ui/dom.js";
+
+const COMPANIES = [...DECODED_COMPANIES, KNOWN_TRACKER, UNLISTED];
 const POLL_MS = 1000;
+const TABS_POLL_MS = 5000;
 
-const $ = id => document.getElementById(id);
 const state = {
   tabId: Number(new URLSearchParams(location.search).get("tab")) || null,
   generation: null,
   sinceVersion: 0,
   records: new Map(), // id -> record
   expanded: new Set(),
-  shown: new Set(["Meta", "Google", "TikTok", "Pinterest", "Known tracker"]),
+  shown: new Set([...DECODED_COMPANIES, KNOWN_TRACKER]),
 };
 
 const send = msg => browser.runtime.sendMessage(msg);
-
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children.filter(c => c !== null && c !== undefined));
-  return node;
-}
 
 // ---- data ----
 
@@ -66,10 +62,14 @@ function resetView() {
   poll();
 }
 
+// Downloads: requests that sent nothing about you (see sendsData in analysis/request.js).
+const isDownload = r => r.sendsData === false;
+
 function visibleRecords() {
   const q = $("search").value.trim().toLowerCase();
+  const downloads = $("downloads").checked;
   return [...state.records.values()].filter(r =>
-    state.shown.has(r.company) && (!q || r.searchText.includes(q)));
+    state.shown.has(r.company) && (downloads || !isDownload(r)) && (!q || r.searchText.includes(q)));
 }
 
 // ---- rendering ----
@@ -117,14 +117,14 @@ function detailsView(r) {
 
 function rowView(r) {
   const u = new URL(r.url);
-  const extras = [
+  const extras = isDownload(r) ? "download only" : [
     r.params.length && `${r.params.length} params`,
     r.body && "body",
     r.cookies.length && `${r.cookies.length} cookies`,
   ].filter(Boolean).join(" · ");
   const row = el("div", { className: "row" },
     el("span", { className: "muted", textContent: new Date(r.time).toLocaleTimeString() }),
-    el("span", { className: `badge c-${r.company.replace(" ", "-")}`, textContent: r.company }),
+    el("span", { className: `badge ${companyClass(r.company)}`, textContent: r.company }),
     el("span", { textContent: r.method }),
     el("span", { className: "muted", textContent: r.type }),
     el("span", { title: r.url, textContent: u.hostname + u.pathname }),
@@ -139,10 +139,13 @@ function rowView(r) {
 function render() {
   const records = visibleRecords();
   const counts = {};
+  let downloads = 0;
   for (const r of state.records.values()) {
     counts[r.company] = (counts[r.company] || 0) + 1;
+    downloads += isDownload(r);
   }
-  $("summary").textContent = `Showing ${records.length} of ${state.records.size} third-party requests. ` +
+  $("summary").textContent = `Showing ${records.length} of ${state.records.size} third-party requests` +
+    ` (${downloads} downloads that sent nothing about you). ` +
     COMPANIES.filter(c => counts[c]).map(c => `${c}: ${counts[c]}`).join(" · ");
   $("list").replaceChildren(...records.flatMap(rowView));
 }
@@ -163,12 +166,13 @@ $("tab").addEventListener("change", (e) => {
   resetView();
 });
 $("search").addEventListener("input", render);
+$("downloads").addEventListener("change", render);
 $("clear").addEventListener("click", async () => {
   await send({ type: "clearTab", tabId: state.tabId });
   resetView();
 });
 $("export").addEventListener("click", () => {
-  const data = visibleRecords().map(({ searchText, ...r }) => r); // eslint-disable-line no-unused-vars
+  const data = visibleRecords().map(({ searchText: _, ...r }) => r);
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const site = $("tab").selectedOptions[0]?.textContent.split(" ")[0] || "requests";
   el("a", { href: URL.createObjectURL(blob), download: `tracker-lens-${site}-${Date.now()}.json` }).click();
@@ -177,4 +181,4 @@ $("export").addEventListener("click", () => {
 await refreshTabs();
 await poll();
 setInterval(poll, POLL_MS);
-setInterval(refreshTabs, 5000);
+setInterval(refreshTabs, TABS_POLL_MS);

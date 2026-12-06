@@ -1,0 +1,21 @@
+/* Colors shared by the popup and inspector. */
+:root {
+  --bg: #ffffff; --card: #f6f6f8; --hover: #f5f5f7; --fg: #1d1d1f; --muted: #6e6e73; --line: #e3e3e6;
+  --accent: #b3261e;
+  --meta: #1877f2; --google: #188038; --tiktok: #c2185b; --pinterest: #bd081c; --known: #b26a00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e; --card: #2c2c2e; --hover: #2c2c2e; --fg: #f2f2f7; --muted: #98989d; --line: #3a3a3c;
+    --accent: #ff6b5e;
+    --meta: #5b9dff; --google: #5bb974; --tiktok: #f06292; --pinterest: #ff5a6e; --known: #ffb340;
+  }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, sans-serif; }
+.muted { color: var(--muted); }
+.c-Meta { color: var(--meta); }
+.c-Google { color: var(--google); }
+.c-TikTok { color: var(--tiktok); }
+.c-Pinterest { color: var(--pinterest); }
+.c-Known-tracker { color: var(--known); }
+.c-Other, .c-Other-trackers { color: var(--muted); }

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { decodeTikTok } from "../../src/decoders/tiktok.js";
+import { decodeTikTok } from "../../src/analysis/decoders/tiktok.js";
 
 // Real requests captured on gap.com (IDs replaced with FAKE_*).
 const gap = JSON.parse(fs.readFileSync(new URL("../fixtures/tiktok-gap.json", import.meta.url)));

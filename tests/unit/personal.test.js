@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { decodePersonal } from "../../src/decoders/personal.js";
+import { decodePersonal } from "../../src/analysis/decoders/personal.js";
 
 const req = (company, host, params) =>
   ({ company, trackerHost: host, topUrl: "https://shop.example/", url: `https://${host}/x`, params: Object.entries(params), body: null });

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { identify, isThirdPartyRequest } from "../../src/decoders/companies.js";
+import { identify, isThirdPartyRequest } from "../../src/analysis/companies.js";
 
 test("identifies the four companies by domain", () => {
   assert.equal(identify("www.facebook.com"), "Meta");

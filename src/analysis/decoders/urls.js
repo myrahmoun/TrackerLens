@@ -1,12 +1,10 @@
 // URL decoder: what the web addresses a tracker received reveal (search terms, another company's
-// ad-click ID, campaign tags, email addresses). Works for any tracker. No browser APIs.
-// Leak shape: see index.js. Leaks for undecoded trackers go to company "Other trackers",
-// with `recipients` naming who received them.
+// ad-click ID, campaign tags, email addresses). Works for any tracker.
 
-import { EMAIL, cleanText, sentValues, shortUrl } from "./common.js";
-import { reportTo } from "./companies.js";
-import { getBaseDomain } from "../vendor/privacybadger/basedomain.js";
-
+import { baseDomainOf, reportTo } from "../companies.js";
+import { uniqueLeaks } from "../leaks.js";
+import { EMAIL, parseUrl, sentValues } from "../request.js";
+import { cleanText, describePage, searchText } from "../wording.js";
 
 const SEARCH_KEYS = new Set(["q", "query", "search", "searchterm", "search_term", "search_query", "searchtext", "keyword", "keywords", "k", "text"]);
 
@@ -21,21 +19,15 @@ const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
 // Fields holding the previous page: ref, referrer, http_referrer, ad.ref, Meta's rl, Google's dr.
 const REFERRER_FIELD = /(ref|(^|\.)(rl|dr)$)/i;
 
-function baseOf(url) {
-  try {
-    return getBaseDomain(new URL(url).hostname);
-  } catch {
-    return null;
-  }
-}
+const withoutHash = url => (url || "").split("#")[0];
 
-// Addresses of the site's own pages (and referrers) that the request sent. Other URLs, such as
-// tracker requests logged by monitoring tools, describe other trackers, not your browsing.
+// Addresses of the site's own pages (and referrers) that the request sent, as url -> field.
+// Other URLs, such as tracker requests logged by monitoring tools, describe other trackers, not you.
 function addressesSent(record) {
-  const site = baseOf(record.topUrl);
-  const seen = new Map(); // url -> field
+  const site = baseDomainOf(record.topUrl);
+  const seen = new Map();
   for (const [field, value] of sentValues(record)) {
-    if (/^https?:\/\//.test(value) && !seen.has(value) && (baseOf(value) === site || REFERRER_FIELD.test(field))) {
+    if (/^https?:\/\//.test(value) && !seen.has(value) && (baseDomainOf(value) === site || REFERRER_FIELD.test(field))) {
       seen.set(value, field);
     }
   }
@@ -47,16 +39,14 @@ export function decodeUrls(record) {
   if (!target) {
     return [];
   }
-  const { company, decoded, extra } = target;
-  const recipient = decoded ? company : extra.recipients[0];
   const leaks = [];
-  const add = (kind, text, fields) => leaks.push({ company, kind, text, certainty: "decoded", fields, ...extra });
+  const add = (kind, text, fields, about = {}) =>
+    leaks.push({ company: target.company, kind, text, certainty: "decoded", fields, ...about, ...target.extra });
 
-  for (const [url, field] of addressesSent(record)) {
-    let u;
-    try {
-      u = new URL(url);
-    } catch {
+  const addresses = addressesSent(record);
+  for (const [url, field] of addresses) {
+    const u = parseUrl(url);
+    if (!u) {
       continue;
     }
     const params = [...u.searchParams];
@@ -65,10 +55,10 @@ export function decodeUrls(record) {
     for (const [k, v] of params) {
       const key = k.toLowerCase();
       if (SEARCH_KEYS.has(key) && v.trim()) {
-        add("did", `You searched for “${cleanText(v)}”`, fieldsFor([k]));
+        add("did", searchText(v), fieldsFor([k]));
       }
       const owner = CLICK_IDS[key];
-      if (owner && owner !== recipient && v.length >= 8) { // placeholders like "N" aren't click IDs
+      if (owner && owner !== target.recipient && v.length >= 8) { // placeholders like "N" aren't click IDs
         add("identity", `That you came from a ${owner} ad (${owner}'s click ID was in the page address)`, fieldsFor([k]));
       }
       if (EMAIL.test(v)) {
@@ -81,15 +71,14 @@ export function decodeUrls(record) {
     }
   }
 
-  // Undecoded trackers: the page address is often all we can read, and still worth saying.
-  if (!decoded) {
-    const page = [...addressesSent(record)].find(([url]) => url.split("#")[0] === (record.topUrl || "").split("#")[0]);
+  // Trackers without a decoder: the page address is often all we can read, and still worth saying.
+  if (!target.decoded) {
+    const page = [...addresses].find(([url]) => withoutHash(url) === withoutHash(record.topUrl));
     if (page) {
-      add("looking", `Which page you're on: ${shortUrl(page[0])}`, [[page[1], page[0]]]);
+      const { text, ...about } = describePage(page[0]);
+      add("looking", text, [[page[1], page[0]]], about);
     }
   }
 
-  // The same fact can come from several addresses in one request (page and referrer).
-  const unique = new Map(leaks.map(l => [`${l.kind}|${l.text}`, l]));
-  return [...unique.values()];
+  return uniqueLeaks(leaks);
 }

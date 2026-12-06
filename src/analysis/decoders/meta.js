@@ -1,16 +1,23 @@
-// Meta Pixel decoder: turns a facebook.com/tr request into plain-language leaks (shape: see index.js).
+// Meta Pixel decoder: facebook.com/tr requests.
 
-import { SHA256, cleanText, describeProduct, leakCollector, money, readData, shortUrl } from "./common.js";
+import { leakCollector } from "../leaks.js";
+import { parseJson, parseUrl, readData } from "../request.js";
+import {
+  adClickText, browserIdText, cleanText, describeEvent, describeProduct, money, describePage, personalText,
+  referrerText, searchText,
+} from "../wording.js";
+
+const COMPANY = "Meta";
 
 // Standard events. `p` = product description, `d` = request data.
 const EVENTS = {
-  ViewContent: (p) => `You viewed ${p}`,
-  AddToCart: (p) => `You added ${p} to your cart`,
-  AddToWishlist: (p) => `You saved ${p} to your wishlist`,
-  InitiateCheckout: (p) => `You started checking out${p ? ` (${p})` : ""}`,
+  ViewContent: p => `You viewed ${p}`,
+  AddToCart: p => `You added ${p} to your cart`,
+  AddToWishlist: p => `You saved ${p} to your wishlist`,
+  InitiateCheckout: p => `You started checking out${p ? ` (${p})` : ""}`,
   AddPaymentInfo: () => "You entered payment details",
-  Purchase: (p) => `You bought ${p}`,
-  Search: (p, d) => `You searched for “${cleanText(d.get("cd[search_string]")) || "something"}”`,
+  Purchase: p => `You bought ${p}`,
+  Search: (p, d) => searchText(d.get("cd[search_string]")),
   Lead: () => "You submitted a form, such as a sign-up",
   CompleteRegistration: () => "You created an account",
   Subscribe: () => "You subscribed",
@@ -32,12 +39,8 @@ const PERSONAL = {
 const TECHNICAL = /^(id|ev|v|r|a|o|ts|it|eid|es|ec|cf|coo|iw|if|ic|imft|iss|tm|rqm|aems|plt|cs_est|est_fired|hmd|pid|pl|ler|ss|ss_rks|pm|hrl|cs_cc|dlc|rlc|pmd\[keywords\]|ups\[.*\]|cd\[(buttonFeatures|formFeatures|pageFeatures)\]|(expv2|ie|mft|ap|aud|cud|ncud|pmd\[contents\])(\[.*)?)$/;
 
 function isMetaPixel(record) {
-  try {
-    const u = new URL(record.url);
-    return /(^|\.)facebook\.com$/.test(u.hostname) && /^\/tr\/?$/.test(u.pathname);
-  } catch {
-    return false;
-  }
+  const u = parseUrl(record.url);
+  return Boolean(u) && /(^|\.)facebook\.com$/.test(u.hostname) && /^\/tr\/?$/.test(u.pathname);
 }
 
 // cd[content_name] is often a JSON array string: '["Pink Tee"]'.
@@ -45,12 +48,11 @@ function listValue(raw) {
   if (!raw) {
     return [];
   }
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.map(String) : [String(parsed)];
-  } catch {
+  const parsed = parseJson(raw);
+  if (parsed === null) {
     return [raw];
   }
+  return Array.isArray(parsed) ? parsed.map(String) : [String(parsed)];
 }
 
 export function decodeMeta(record) {
@@ -58,54 +60,46 @@ export function decodeMeta(record) {
     return [];
   }
   const data = readData(record);
-  const leaks = leakCollector("Meta", data, TECHNICAL);
+  const leaks = leakCollector(COMPANY, data, TECHNICAL);
 
   // What you did
   const ev = data.get("ev");
   if (ev && ev !== "PageView") {
-    const describe = EVENTS[ev];
-    const p = describeProduct({
+    const product = describeProduct({
       names: listValue(data.get("cd[content_name]")),
       ids: listValue(data.get("cd[content_ids]")),
       price: money(data.get("cd[value]"), data.get("cd[currency]") || "USD"),
     });
-    leaks.add("did",
-      describe ? describe(p || "a product", data) : `You did “${ev}”${p ? `: ${p}` : ""}`,
-      describe ? "decoded" : "detected",
-      ["ev", ...[...data.keys()].filter(k => k.startsWith("cd["))]);
+    const { text, certainty, ...about } = describeEvent(EVENTS, ev, product, data);
+    leaks.add("did", text, certainty, ["ev", ...[...data.keys()].filter(k => k.startsWith("cd["))], about);
   }
 
   // What you're looking at
   if (data.has("dl")) {
-    const title = data.get("pmd[title]");
-    leaks.add("looking", `Which page you're on: ${title ? `“${title}”` : shortUrl(data.get("dl"))}`,
-      "decoded", ["dl", "pmd[title]", "pmd[description]"]);
+    const page = describePage(data.get("dl"), data.get("pmd[title]"));
+    leaks.add("looking", page.text, "decoded", ["dl", "pmd[title]", "pmd[description]"], page);
   }
   if (data.has("rl")) {
-    leaks.add("looking", `The page you came from: ${shortUrl(data.get("rl"))}`, "decoded", ["rl"]);
+    leaks.add("looking", referrerText(data.get("rl")), "decoded", ["rl"]);
   }
 
   // Who you are
   if (data.has("fbp")) {
-    leaks.add("identity", "Meta's ID for your browser, saved in a cookie on this site so it recognizes you next time",
-      "detected", ["fbp"]);
+    leaks.add("identity", browserIdText(COMPANY), "detected", ["fbp"]);
   }
   if (data.has("fbc")) {
-    leaks.add("identity", "That you arrived by clicking a Meta ad (an ID for that click)", "detected", ["fbc"]);
+    leaks.add("identity", adClickText(COMPANY), "detected", ["fbc"]);
   }
   for (const [code, label] of Object.entries(PERSONAL)) {
     const key = `ud[${code}]`;
     if (data.has(key)) {
-      leaks.add("identity", SHA256.test(data.get(key)) ?
-        `Your ${label}, scrambled (hashed). Meta can still match it to your account.` :
-        `Your ${label}, unscrambled`, "decoded", [key]);
+      leaks.add("identity", personalText(label, data.get(key), COMPANY), "decoded", [key]);
     }
   }
 
   // Newer pixels repeat custom data without the cd[…] wrapper (content_name next to cd[content_name]).
   for (const k of data.keys()) {
-    const base = k.replace(/\[.*$/, "");
-    if (data.has(`cd[${base}]`)) {
+    if (data.has(`cd[${k.replace(/\[.*$/, "")}]`)) {
       leaks.skip(k);
     }
   }
