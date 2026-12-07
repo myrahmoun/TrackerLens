@@ -1,4 +1,4 @@
-# Tracker Lens (working name)
+# Tracker Lens
 
 Firefox extension that shows what websites tell trackers about you. Observes only; never blocks. Plans: [docs/](docs/).
 
@@ -21,8 +21,6 @@ Firefox extension that shows what websites tell trackers about you. Observes onl
 Click the toolbar button for the popup; "All requests" in the popup opens the inspector.
 
 ## Layout
-
-Everything in `src/` ships; nothing outside it does.
 
 | Path | Contents |
 |---|---|
